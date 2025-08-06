@@ -42,6 +42,20 @@ const translations = {
     deeper_analysis_title: 'ஆழமான பகுப்பாய்வு',
     footer_rights: 'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
   },
+  kn: {
+    title: 'ಬೆಳೆ ಭವಿಷ್ಯ ಮಾರ್ಗದರ್ಶಿ',
+    subtitle: 'ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ನಿರ್ಧಾರಗಳು',
+    dashboard: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
+    analytics: 'ವಿಶ್ಲೇಷಣೆಗಳು',
+    community: 'ಸಮುದಾಯ',
+    get_started: 'ಪ್ರಾರಂಭಿಸಿ',
+    hero_title: 'ಬೆಳೆ ಬೆಲೆಗಳನ್ನು ಊಹಿಸಿ, <span class="text-primary">ಲಾಭವನ್ನು ಹೆಚ್ಚಿಸಿ</span>',
+    hero_subtitle: 'AI-ಚಾಲಿತ ಬೆಲೆ ಭವಿಷ್ಯವಾಣಿಗಳು, ಮಾರುಕಟ್ಟೆ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಒಳನೋಟಗಳೊಂದಿಗೆ ಬುದ್ಧಿವಂತ ಕೃಷಿ ನಿರ್ಧಾರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಿ. ನಷ್ಟವನ್ನು ಕಡಿಮೆ ಮಾಡಿ ಮತ್ತು ಲಾಭದಾಯಕತೆಯನ್ನು ಹೆಚ್ಚಿಸಿ.',
+    hero_button_primary: 'ಬೆಲೆಗಳನ್ನು ಊಹಿಸಲು ಪ್ರಾರಂಭಿಸಿ',
+    hero_button_secondary: 'ಮಾರುಕಟ್ಟೆ ಒಳನೋಟಗಳನ್ನು ವೀಕ್ಷಿಸಿ',
+    deeper_analysis_title: 'ಆಳವಾದ ವಿಶ್ಲೇಷಣೆ',
+    footer_rights: 'ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.',
+  },
 };
 
 export default translations;

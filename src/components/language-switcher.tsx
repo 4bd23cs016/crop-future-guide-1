@@ -38,6 +38,10 @@ export function LanguageSwitcher() {
           <Check className={cn('mr-2 h-4 w-4', language === 'ta' ? 'opacity-100' : 'opacity-0')} />
           தமிழ் (Tamil)
         </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('kn')}>
+          <Check className={cn('mr-2 h-4 w-4', language === 'kn' ? 'opacity-100' : 'opacity-0')} />
+          ಕನ್ನಡ (Kannada)
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
