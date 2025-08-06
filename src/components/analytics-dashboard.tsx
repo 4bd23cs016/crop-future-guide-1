@@ -8,19 +8,23 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { yieldData, districts, crops, backgroundColors } from "@/data/karnataka-yield-data";
 import { motion } from "framer-motion";
-
-const transformedData = districts.map(district => {
-  const districtData: { name: string, [key: string]: any } = { name: district };
-  yieldData
-    .filter(item => item.District === district)
-    .forEach(item => {
-      districtData[item.Crop] = item.Yield;
-    });
-  return districtData;
-});
+import { useLanguage } from "@/hooks/use-language";
 
 export function AnalyticsDashboard() {
   const [chartType, setChartType] = useState<'bar' | 'line'>('bar');
+  const { t } = useLanguage();
+
+  const transformedData = districts.map(district => {
+    const districtData: { name: string, [key: string]: any } = { name: district };
+    yieldData
+      .filter(item => item.District === district)
+      .forEach(item => {
+        districtData[t(item.Crop)] = item.Yield;
+      });
+    return districtData;
+  });
+
+  const translatedCrops = crops.map(crop => t(crop));
 
   return (
     <div className="space-y-8">
@@ -28,12 +32,12 @@ export function AnalyticsDashboard() {
         <CardHeader>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
             <div>
-                <CardTitle className="text-3xl font-bold">Karnataka Crop Yield Analytics</CardTitle>
-                <p className="text-muted-foreground mt-1">District-wise crop performance dashboard</p>
+                <CardTitle className="text-3xl font-bold">{t('ad_title')}</CardTitle>
+                <p className="text-muted-foreground mt-1">{t('ad_description')}</p>
             </div>
             <div className="flex items-center gap-2 mt-4 md:mt-0">
-                <Button variant={chartType === 'bar' ? 'default' : 'outline'} onClick={() => setChartType('bar')}>Bar Chart</Button>
-                <Button variant={chartType === 'line' ? 'default' : 'outline'} onClick={() => setChartType('line')}>Line Chart</Button>
+                <Button variant={chartType === 'bar' ? 'default' : 'outline'} onClick={() => setChartType('bar')}>{t('ad_bar_chart_button')}</Button>
+                <Button variant={chartType === 'line' ? 'default' : 'outline'} onClick={() => setChartType('line')}>{t('ad_line_chart_button')}</Button>
             </div>
           </div>
         </CardHeader>
@@ -44,10 +48,10 @@ export function AnalyticsDashboard() {
                 <BarChart data={transformedData} margin={{ top: 20, right: 30, left: 20, bottom: 80 }}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="name" angle={-45} textAnchor="end" interval={0} style={{ fontSize: '12px' }} />
-                  <YAxis label={{ value: 'Yield (tonnes/hectare)', angle: -90, position: 'insideLeft' }} />
+                  <YAxis label={{ value: t('ad_yield_axis_label'), angle: -90, position: 'insideLeft' }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ bottom: 0, left: 20 }}/>
-                  {crops.map((crop, index) => (
+                  {translatedCrops.map((crop, index) => (
                     <Bar key={crop} dataKey={crop} fill={backgroundColors[index % backgroundColors.length]} />
                   ))}
                 </BarChart>
@@ -55,10 +59,10 @@ export function AnalyticsDashboard() {
                 <LineChart data={transformedData} margin={{ top: 20, right: 30, left: 20, bottom: 80 }}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="name" angle={-45} textAnchor="end" interval={0} style={{ fontSize: '12px' }} />
-                  <YAxis label={{ value: 'Yield (tonnes/hectare)', angle: -90, position: 'insideLeft' }} />
+                  <YAxis label={{ value: t('ad_yield_axis_label'), angle: -90, position: 'insideLeft' }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ bottom: 0, left: 20 }}/>
-                  {crops.map((crop, index) => (
+                  {translatedCrops.map((crop, index) => (
                     <Line key={crop} type="monotone" dataKey={crop} stroke={backgroundColors[index % backgroundColors.length]} strokeWidth={2} />
                   ))}
                 </LineChart>
@@ -70,8 +74,8 @@ export function AnalyticsDashboard() {
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold">District-wise Yield Summary</CardTitle>
-          <p className="text-muted-foreground mt-1">Detailed crop yield data for each district.</p>
+          <CardTitle className="text-2xl font-bold">{t('ad_summary_title')}</CardTitle>
+          <p className="text-muted-foreground mt-1">{t('ad_summary_description')}</p>
         </CardHeader>
         <CardContent>
           <Accordion type="multiple" className="w-full space-y-2">
@@ -88,7 +92,7 @@ export function AnalyticsDashboard() {
                     <ul className="list-disc pl-5 space-y-1 text-base">
                         {yieldData.filter(d => d.District === district).map(cropData => (
                         <li key={cropData.Crop}>
-                            <span className="font-semibold">{cropData.Crop}:</span> {cropData.Yield} tonnes/hectare
+                            <span className="font-semibold">{t(cropData.Crop)}:</span> {cropData.Yield} {t('ad_tonnes_per_hectare')}
                         </li>
                         ))}
                     </ul>
