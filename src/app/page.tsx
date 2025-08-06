@@ -33,6 +33,7 @@ export default function Home() {
             <a href="#" className="text-sm font-semibold leading-6 text-gray-900">{t('dashboard')}</a>
             <Link href="/analytics" className="text-sm font-semibold leading-6 text-gray-900">{t('analytics')}</Link>
             <a href="https://whatsapp.com/channel/0029Van3ZFSBFLgWzBoJof27" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold leading-6 text-gray-900">{t('community')}</a>
+            <Link href="/identify" className="text-sm font-semibold leading-6 text-gray-900">{t('identify_crop')}</Link>
           </div>
           <div className="flex lg:flex-1 lg:justify-end items-center gap-4">
              <LanguageSwitcher />

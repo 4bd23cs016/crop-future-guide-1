@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/get-dashboard-data';
 import '@/ai/flows/smart-crop-recommendations.ts';
+import '@/ai/flows/identify-crop-flow';
