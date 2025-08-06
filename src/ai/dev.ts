@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/predict-crop-price.ts';
 import '@/ai/flows/suggest-optimal-crop.ts';
+import '@/ai/flows/regional-market-analysis.ts';
