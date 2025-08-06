@@ -110,7 +110,7 @@ export function FarmForecaster() {
                         </SelectContent>
                       </Select>
                       <FormMessage />
-                    </FormIte>
+                    </FormItem>
                   )}
                 />
                 <FormField

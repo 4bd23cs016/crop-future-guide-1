@@ -1,7 +1,8 @@
+
 import { CropPricePredictor } from "@/components/crop-price-predictor";
+import { FarmForecaster } from "@/components/farm-forecaster";
 import { RegionalMarketAnalysis } from "@/components/regional-market-analysis";
 import { Accordion } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
 import { Leaf } from "lucide-react";
 
 export default function Home() {
@@ -20,25 +21,27 @@ export default function Home() {
               </div>
             </a>
           </div>
-          <div className="hidden lg:flex lg:gap-x-12">
-            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">Dashboard</a>
-            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">Analytics</a>
-            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">Community</a>
-          </div>
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <Button>Get Started</Button>
-          </div>
         </nav>
       </header>
 
       <main className="flex-1 py-8">
         <div className="container mx-auto px-6 lg:px-8">
+            <FarmForecaster />
+        </div>
+        <div className="container mx-auto px-6 lg:px-8 mt-12">
+          <h2 className="text-3xl font-bold text-center mb-8">Deeper Analysis</h2>
           <Accordion type="single" collapsible defaultValue="item-1" className="space-y-8">
             <CropPricePredictor />
             <RegionalMarketAnalysis />
           </Accordion>
         </div>
       </main>
+
+      <footer className="bg-background border-t mt-16">
+        <div className="container mx-auto py-6 px-6 lg:px-8 text-center text-sm text-muted-foreground">
+          &copy; {new Date().getFullYear()} Crop Future Guide. All rights reserved.
+        </div>
+      </footer>
     </div>
   );
 }
