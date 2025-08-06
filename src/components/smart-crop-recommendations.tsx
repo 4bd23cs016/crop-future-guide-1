@@ -32,7 +32,7 @@ export function SmartCropRecommendations() {
   );
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     const fetchRecommendations = async () => {
@@ -40,6 +40,7 @@ export function SmartCropRecommendations() {
       try {
         const result = await smartCropRecommendations({
           location: "Maharashtra", // Default or dynamic location
+          language: language,
         });
         setRecommendations(result);
       } catch (error) {
@@ -54,7 +55,7 @@ export function SmartCropRecommendations() {
       }
     };
     fetchRecommendations();
-  }, [toast, t]);
+  }, [toast, t, language]);
 
   return (
     <div className="w-full">

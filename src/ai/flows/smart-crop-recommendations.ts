@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -15,6 +16,7 @@ const SmartCropRecommendationsInputSchema = z.object({
   location: z
     .string()
     .describe('The location in India for which to get the crop recommendations (district/state).'),
+  language: z.string().describe('The language for the response (e.g., "English", "Hindi", "Tamil", "Kannada").'),
 });
 export type SmartCropRecommendationsInput = z.infer<
   typeof SmartCropRecommendationsInputSchema
@@ -52,7 +54,10 @@ const prompt = ai.definePrompt({
 
 For each recommendation, provide the crop name, risk level (low, medium, high), a profit score (0-100), growth time (in days), expected profit (in Indian Rupees), and a short list of reasons for the recommendation. The recommendations should be based on market analysis and regional data.
 
+All output, including crop names and reasons, MUST be in the following language: {{{language}}}.
+
 Location: {{{location}}}, India
+Language: {{{language}}}
 `,
 });
 
