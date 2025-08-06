@@ -13,6 +13,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useLanguage } from '@/hooks/use-language';
 
 // --- Hardcoded Data for Demonstration ---
 
@@ -75,6 +76,7 @@ type PredictionResult = {
 
 export default function PredictPage() {
   // --- State Management ---
+  const { t } = useLanguage();
   const [cropName, setCropName] = useState('');
   const [location, setLocation] = useState('District X');
   const [plantingDate, setPlantingDate] = useState<Date | undefined>(new Date());
@@ -94,7 +96,7 @@ export default function PredictPage() {
     setTimeout(() => {
       // Validate inputs
       if (!cropName || !plantingDate) {
-        setError('Please enter a crop and a planting date.');
+        setError(t('epp_error_no_crop'));
         setIsLoading(false);
         return;
       }
@@ -106,7 +108,7 @@ export default function PredictPage() {
       const duration = cropGrowthDurations[lowerCaseCropName];
 
       if (price === undefined || duration === undefined) {
-        setError(`Sorry, we don't have data for "${cropName}". Please try another crop.`);
+        setError(t('epp_error_no_data').replace('{cropName}', cropName));
         setIsLoading(false);
         return;
       }
@@ -143,15 +145,15 @@ export default function PredictPage() {
                 <Leaf className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <span className="text-xl font-bold text-gray-900">Crop Future Guide</span>
-                <p className="text-sm text-gray-600">Smart farming decisions</p>
+                <span className="text-xl font-bold text-gray-900">{t('title')}</span>
+                <p className="text-sm text-gray-600">{t('subtitle')}</p>
               </div>
             </Link>
           </div>
           <div className="hidden lg:flex lg:gap-x-12">
-            <Link href="/" className="text-sm font-semibold leading-6 text-gray-900">Dashboard</Link>
-            <Link href="/analytics" className="text-sm font-semibold leading-6 text-gray-900">Analytics</Link>
-            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">Community</a>
+            <Link href="/" className="text-sm font-semibold leading-6 text-gray-900">{t('dashboard')}</Link>
+            <Link href="/analytics" className="text-sm font-semibold leading-6 text-gray-900">{t('analytics')}</Link>
+            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">{t('community')}</a>
           </div>
           <div className="flex lg:flex-1 lg:justify-end items-center gap-4">
              <LanguageSwitcher />
@@ -162,23 +164,23 @@ export default function PredictPage() {
       <main className="flex-1 flex items-center justify-center p-4">
         <Card className="w-full max-w-2xl shadow-lg">
           <CardHeader>
-            <CardTitle className="text-2xl">Enhanced Crop Price Prediction</CardTitle>
-            <CardDescription>Enter your farm details to get a detailed prediction.</CardDescription>
+            <CardTitle className="text-2xl">{t('epp_title')}</CardTitle>
+            <CardDescription>{t('epp_description')}</CardDescription>
           </CardHeader>
           <CardContent>
             {/* --- Input Form --- */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                <div className="space-y-2">
-                <label className="text-sm font-medium">Crop Name</label>
+                <label className="text-sm font-medium">{t('epp_crop_name_label')}</label>
                  <Input
                     type="text"
                     value={cropName}
                     onChange={(e) => setCropName(e.target.value)}
-                    placeholder="e.g., Tomato"
+                    placeholder={t('epp_crop_name_placeholder')}
                  />
               </div>
                <div className="space-y-2">
-                  <label className="text-sm font-medium">Planting Date</label>
+                  <label className="text-sm font-medium">{t('epp_planting_date_label')}</label>
                    <Popover>
                     <PopoverTrigger asChild>
                       <Button
@@ -186,7 +188,7 @@ export default function PredictPage() {
                         className="w-full justify-start text-left font-normal"
                       >
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {plantingDate ? format(plantingDate, "PPP") : <span>Pick a date</span>}
+                        {plantingDate ? format(plantingDate, "PPP") : <span>{t('epp_pick_date')}</span>}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0">
@@ -200,27 +202,27 @@ export default function PredictPage() {
                   </Popover>
                </div>
                 <div className="space-y-2">
-                    <label className="text-sm font-medium">Location / Region</label>
+                    <label className="text-sm font-medium">{t('epp_location_label')}</label>
                     <Input
                         type="text"
                         value={location}
                         onChange={(e) => setLocation(e.target.value)}
-                        placeholder="e.g., Belagavi"
+                        placeholder={t('epp_location_placeholder')}
                     />
                 </div>
                  <div className="space-y-2">
-                    <label className="text-sm font-medium">Farm Size (Hectares)</label>
+                    <label className="text-sm font-medium">{t('epp_farm_size_label')}</label>
                     <Input
                         type="number"
                         value={farmSize}
                         onChange={(e) => setFarmSize(e.target.value)}
-                        placeholder="e.g., 2"
+                        placeholder={t('epp_farm_size_placeholder')}
                     />
                 </div>
             </div>
 
             <Button onClick={handlePredictClick} className="w-full mt-6" disabled={isLoading}>
-              {isLoading ? 'Calculating...' : 'Predict Farm Outcome'}
+              {isLoading ? t('epp_calculating_button') : t('epp_predict_button')}
             </Button>
             
             {/* --- Error Display --- */}
@@ -235,20 +237,20 @@ export default function PredictPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5 }}
                 >
-                  <h3 className="text-lg font-semibold text-center mb-4">Prediction Results</h3>
+                  <h3 className="text-lg font-semibold text-center mb-4">{t('epp_results_title')}</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {/* Predicted Price */}
-                    <ResultCard icon={DollarSign} title="Predicted Price" value={`₹${prediction.predictedPrice} / kg`} tooltip="Estimated price at harvest based on historical data." />
+                    <ResultCard icon={DollarSign} title={t('epp_result_predicted_price')} value={`₹${prediction.predictedPrice} ${t('epp_per_kg')}`} tooltip={t('epp_result_predicted_price_tooltip')} />
                     {/* Harvest Date */}
-                    <ResultCard icon={CalendarIcon} title="Est. Harvest Date" value={prediction.harvestDate} tooltip="Calculated from planting date plus the crop's growth duration."/>
+                    <ResultCard icon={CalendarIcon} title={t('epp_result_harvest_date')} value={prediction.harvestDate} tooltip={t('epp_result_harvest_date_tooltip')}/>
                     {/* Growth Duration */}
-                    <ResultCard icon={Clock} title="Growth Duration" value={`${prediction.growthDuration} days`} tooltip="The average time this crop takes to mature." />
+                    <ResultCard icon={Clock} title={t('epp_result_growth_duration')} value={`${prediction.growthDuration} ${t('cpp_days')}`} tooltip={t('epp_result_growth_duration_tooltip')} />
                     {/* Nearby Farmers */}
-                    <ResultCard icon={Users} title="Nearby Farmers" value={`${prediction.nearbyFarmers} planting this`} tooltip="An estimate of farmers planting the same crop in your region."/>
+                    <ResultCard icon={Users} title={t('epp_result_nearby_farmers')} value={`${prediction.nearbyFarmers} ${t('rmav_farmers')}`} tooltip={t('epp_result_nearby_farmers_tooltip')}/>
                      {/* Historical Trend */}
-                    <ResultCard icon={BarChart} title="Price Trend" value="View Trend" description={prediction.historicalTrend} isText={true} />
+                    <ResultCard icon={BarChart} title={t('epp_result_price_trend')} value={t('epp_result_price_trend_value')} description={prediction.historicalTrend} isText={true} />
                     {/* Suggested Crop */}
-                    <ResultCard icon={Lightbulb} title="Alternative Crop" value="Suggestion" description={prediction.suggestedCrop} isText={true} />
+                    <ResultCard icon={Lightbulb} title={t('epp_result_alternative_crop')} value={t('epp_result_alternative_crop_value')} description={prediction.suggestedCrop} isText={true} />
                   </div>
                 </motion.div>
               )}
@@ -259,7 +261,7 @@ export default function PredictPage() {
 
        <footer className="bg-background border-t mt-16">
         <div className="container mx-auto py-6 px-6 lg:px-8 text-center text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} Crop Future Guide. All rights reserved.
+          &copy; {new Date().getFullYear()} {t('title')}. {t('footer_rights')}
         </div>
       </footer>
     </div>
