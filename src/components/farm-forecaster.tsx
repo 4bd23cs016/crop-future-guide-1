@@ -52,8 +52,8 @@ export function FarmForecaster() {
       cropName: "",
       location: "",
       soilType: "",
-      annualRainfall: undefined,
-      avgTemperature: undefined,
+      annualRainfall: "" as any,
+      avgTemperature: "" as any,
     },
   });
 
