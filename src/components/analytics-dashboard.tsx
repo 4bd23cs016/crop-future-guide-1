@@ -4,9 +4,9 @@
 import { useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line } from 'recharts';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { yieldData, districts, crops, backgroundColors } from "@/data/karnataka-yield-data";
+import { vegetableData, districts, vegetables, backgroundColors } from "@/data/karnataka-yield-data";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/hooks/use-language";
 
@@ -15,19 +15,18 @@ export function AnalyticsDashboard() {
   const { t } = useLanguage();
 
   const translatedDistricts = districts.map(district => t(district));
+  const translatedVegetables = vegetables.map(veg => t(veg));
 
   const transformedData = translatedDistricts.map(translatedDistrict => {
     const originalDistrictKey = districts.find(d => t(d) === translatedDistrict) || '';
     const districtData: { name: string, [key: string]: any } = { name: translatedDistrict };
-    yieldData
+    vegetableData
       .filter(item => item.District === originalDistrictKey)
       .forEach(item => {
-        districtData[t(item.Crop)] = item.Yield;
+        districtData[t(item.Vegetable)] = item.Area;
       });
     return districtData;
   });
-
-  const translatedCrops = crops.map(crop => t(crop));
 
   return (
     <div className="space-y-8">
@@ -36,7 +35,7 @@ export function AnalyticsDashboard() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
             <div>
                 <CardTitle className="text-3xl font-bold">{t('ad_title')}</CardTitle>
-                <p className="text-muted-foreground mt-1">{t('ad_description')}</p>
+                <CardDescription className="text-muted-foreground mt-1">{t('ad_description_new')}</CardDescription>
             </div>
             <div className="flex items-center gap-2 mt-4 md:mt-0">
                 <Button variant={chartType === 'bar' ? 'default' : 'outline'} onClick={() => setChartType('bar')}>{t('ad_bar_chart_button')}</Button>
@@ -51,22 +50,22 @@ export function AnalyticsDashboard() {
                 <BarChart data={transformedData} margin={{ top: 20, right: 30, left: 20, bottom: 80 }}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="name" angle={-45} textAnchor="end" interval={0} style={{ fontSize: '12px' }} />
-                  <YAxis label={{ value: t('ad_yield_axis_label'), angle: -90, position: 'insideLeft' }} />
+                  <YAxis label={{ value: t('ad_area_axis_label'), angle: -90, position: 'insideLeft' }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ bottom: 0, left: 20 }}/>
-                  {translatedCrops.map((crop, index) => (
-                    <Bar key={crop} dataKey={crop} fill={backgroundColors[index % backgroundColors.length]} />
+                  {translatedVegetables.map((veg, index) => (
+                    <Bar key={veg} dataKey={veg} fill={backgroundColors[index % backgroundColors.length]} />
                   ))}
                 </BarChart>
               ) : (
                 <LineChart data={transformedData} margin={{ top: 20, right: 30, left: 20, bottom: 80 }}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="name" angle={-45} textAnchor="end" interval={0} style={{ fontSize: '12px' }} />
-                  <YAxis label={{ value: t('ad_yield_axis_label'), angle: -90, position: 'insideLeft' }} />
+                  <YAxis label={{ value: t('ad_area_axis_label'), angle: -90, position: 'insideLeft' }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ bottom: 0, left: 20 }}/>
-                  {translatedCrops.map((crop, index) => (
-                    <Line key={crop} type="monotone" dataKey={crop} stroke={backgroundColors[index % backgroundColors.length]} strokeWidth={2} />
+                  {translatedVegetables.map((veg, index) => (
+                    <Line key={veg} type="monotone" dataKey={veg} stroke={backgroundColors[index % backgroundColors.length]} strokeWidth={2} />
                   ))}
                 </LineChart>
               )}
@@ -77,8 +76,8 @@ export function AnalyticsDashboard() {
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold">{t('ad_summary_title')}</CardTitle>
-          <p className="text-muted-foreground mt-1">{t('ad_summary_description')}</p>
+          <CardTitle className="text-2xl font-bold">{t('ad_summary_title_new')}</CardTitle>
+          <p className="text-muted-foreground mt-1">{t('ad_summary_description_new')}</p>
         </CardHeader>
         <CardContent>
           <Accordion type="multiple" className="w-full space-y-2">
@@ -93,9 +92,9 @@ export function AnalyticsDashboard() {
                     <AccordionTrigger className="text-lg font-semibold hover:no-underline">📍 {t(district)}</AccordionTrigger>
                     <AccordionContent>
                     <ul className="list-disc pl-5 space-y-1 text-base">
-                        {yieldData.filter(d => d.District === district).map(cropData => (
-                        <li key={cropData.Crop}>
-                            <span className="font-semibold">{t(cropData.Crop)}:</span> {cropData.Yield} {t('ad_tonnes_per_hectare')} - <span className="text-primary font-medium">₹{cropData.Price}/{t('ad_kg')}</span>
+                        {vegetableData.filter(d => d.District === district).map(vegData => (
+                        <li key={vegData.Vegetable}>
+                            <span className="font-semibold">{t(vegData.Vegetable)}:</span> {vegData.Area} {t('ad_hectares')} - <span className="text-primary font-medium">₹{vegData.Price}/{t('ad_kg')}</span>
                         </li>
                         ))}
                     </ul>
