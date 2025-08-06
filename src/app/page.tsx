@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Leaf } from "lucide-react";
 import { useLanguage } from '@/hooks/use-language';
 import { LanguageSwitcher } from "@/components/language-switcher";
+import Link from "next/link";
 
 export default function Home() {
   const { t } = useLanguage();
@@ -30,7 +31,7 @@ export default function Home() {
           </div>
           <div className="hidden lg:flex lg:gap-x-12">
             <a href="#" className="text-sm font-semibold leading-6 text-gray-900">{t('dashboard')}</a>
-            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">{t('analytics')}</a>
+            <Link href="/analytics" className="text-sm font-semibold leading-6 text-gray-900">{t('analytics')}</Link>
             <a href="#" className="text-sm font-semibold leading-6 text-gray-900">{t('community')}</a>
           </div>
           <div className="flex lg:flex-1 lg:justify-end items-center gap-4">
@@ -64,7 +65,9 @@ export default function Home() {
                         </p>
                         <div className="mt-10 flex items-center justify-center gap-x-6">
                             <Button size="lg" variant="gradient">{t('hero_button_primary')}</Button>
-                            <Button size="lg" variant="outline">{t('hero_button_secondary')}</Button>
+                            <Link href="/analytics">
+                                <Button size="lg" variant="outline">{t('hero_button_secondary')}</Button>
+                            </Link>
                         </div>
                     </div>
                 </div>
