@@ -12,10 +12,9 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
+  CardDescription,
 } from "@/components/ui/card";
 import {
   Form,
@@ -27,12 +26,15 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, TrendingUp, Clock, Lightbulb, Wheat } from "lucide-react";
+import { Loader2, TrendingUp, Clock, Lightbulb, Wheat, MountainSnow, Thermometer, Droplets } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const formSchema = z.object({
   cropName: z.string().min(2, "Crop name must be at least 2 characters."),
   location: z.string().min(2, "Location must be at least 2 characters."),
+  soilType: z.string().min(2, "Soil type must be at least 2 characters."),
+  annualRainfall: z.coerce.number().min(0, "Annual rainfall must be a positive number."),
+  avgTemperature: z.coerce.number(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -49,6 +51,9 @@ export function FarmForecaster() {
     defaultValues: {
       cropName: "",
       location: "",
+      soilType: "",
+      annualRainfall: undefined,
+      avgTemperature: undefined,
     },
   });
 
@@ -112,6 +117,45 @@ export function FarmForecaster() {
                     </FormItem>
                   )}
                 />
+                 <FormField
+                  control={form.control}
+                  name="soilType"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="font-headline text-base">Soil Type</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., Loam, Clay" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="annualRainfall"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="font-headline text-base">Annual Rainfall (mm)</FormLabel>
+                      <FormControl>
+                        <Input type="number" placeholder="e.g., 500" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="avgTemperature"
+                  render={({ field }) => (
+                    <FormItem className="md:col-span-2">
+                      <FormLabel className="font-headline text-base">Average Temperature (°C)</FormLabel>
+                      <FormControl>
+                        <Input type="number" placeholder="e.g., 15" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
               <Button type="submit" disabled={isLoading} className="w-full md:w-auto">
                 {isLoading ? (
@@ -163,6 +207,21 @@ export function FarmForecaster() {
                 </div>
                 <p className="text-xs text-muted-foreground font-body">
                   Estimated time until crop is ready.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="shadow-md">
+              <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <CardTitle className="text-sm font-medium font-headline">Predicted Yield</CardTitle>
+                <Wheat className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold font-body text-primary">
+                  {prediction.predictedYield.toFixed(2)}{" "}
+                  <span className="text-sm font-normal text-muted-foreground">kg/hectare</span>
+                </div>
+                <p className="text-xs text-muted-foreground font-body">
+                  Estimated yield from your farm.
                 </p>
               </CardContent>
             </Card>
