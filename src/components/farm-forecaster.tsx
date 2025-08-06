@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -28,13 +29,12 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, TrendingUp, Clock, Lightbulb, Wheat } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
 const formSchema = z.object({
-  cropName: z.string().min(2, "Crop name must be at least 2 characters."),
+  cropName: z.string().min(1, "Please select a crop."),
   location: z.string().min(2, "Location must be at least 2 characters."),
-  soilType: z.string().min(2, "Soil type must be at least 2 characters."),
-  annualRainfall: z.coerce.number().min(0, "Annual rainfall must be a positive number."),
-  avgTemperature: z.coerce.number(),
+  landSize: z.coerce.number().min(0, "Land size must be a positive number."),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -51,9 +51,7 @@ export function FarmForecaster() {
     defaultValues: {
       cropName: "",
       location: "",
-      soilType: "",
-      annualRainfall: "" as any,
-      avgTemperature: "" as any,
+      landSize: "" as any,
     },
   });
 
@@ -91,17 +89,28 @@ export function FarmForecaster() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
-                <FormField
+              <FormField
                   control={form.control}
                   name="cropName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-headline text-base">Crop Name</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., Tomato, Wheat" {...field} />
-                      </FormControl>
+                      <FormLabel className="font-headline text-base">Select Crop</FormLabel>
+                       <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Choose a crop to analyze" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="wheat">Wheat</SelectItem>
+                          <SelectItem value="rice">Rice</SelectItem>
+                          <SelectItem value="maize">Maize</SelectItem>
+                          <SelectItem value="sugarcane">Sugarcane</SelectItem>
+                          <SelectItem value="cotton">Cotton</SelectItem>
+                        </SelectContent>
+                      </Select>
                       <FormMessage />
-                    </FormItem>
+                    </FormIte>
                   )}
                 />
                 <FormField
@@ -119,45 +128,19 @@ export function FarmForecaster() {
                 />
                  <FormField
                   control={form.control}
-                  name="soilType"
+                  name="landSize"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-headline text-base">Soil Type</FormLabel>
+                      <FormLabel className="font-headline text-base">Land Size (Hectares)</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Loam, Clay" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="annualRainfall"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="font-headline text-base">Annual Rainfall (mm)</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="e.g., 500" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="avgTemperature"
-                  render={({ field }) => (
-                    <FormItem className="md:col-span-2">
-                      <FormLabel className="font-headline text-base">Average Temperature (°C)</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="e.g., 15" {...field} />
+                        <Input type="number" placeholder="Enter land size" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
               </div>
-              <Button type="submit" disabled={isLoading} className="w-full md:w-auto">
+              <Button type="submit" disabled={isLoading} className="w-full md:w-auto" variant="gradient">
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -189,7 +172,7 @@ export function FarmForecaster() {
               <CardContent>
                 <div className="text-2xl font-bold font-body text-primary">
                   ₹{prediction.predictedPrice.toFixed(2)}{" "}
-                  <span className="text-sm font-normal text-muted-foreground">per unit</span>
+                  <span className="text-sm font-normal text-muted-foreground">per quintal</span>
                 </div>
                 <p className="text-xs text-muted-foreground font-body">
                   Estimated price at harvest time.
@@ -218,7 +201,7 @@ export function FarmForecaster() {
               <CardContent>
                 <div className="text-2xl font-bold font-body text-primary">
                   {prediction.predictedYield.toFixed(2)}{" "}
-                  <span className="text-sm font-normal text-muted-foreground">kg/hectare</span>
+                  <span className="text-sm font-normal text-muted-foreground">quintals/hectare</span>
                 </div>
                 <p className="text-xs text-muted-foreground font-body">
                   Estimated yield from your farm.
