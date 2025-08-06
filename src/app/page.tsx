@@ -63,12 +63,14 @@ export default function Home() {
                            {t('hero_subtitle')}
                         </p>
                         <div className="mt-10 flex items-center justify-center gap-x-6">
-                            <Button size="lg" variant="gradient">
-                               {t('hero_button_primary')}
-                            </Button>
-                            <a href="#features" className="text-sm font-semibold leading-6 text-gray-900">
+                            <Link href="/predict">
+                                <Button size="lg" variant="gradient">
+                                   {t('hero_button_primary')}
+                                </Button>
+                            </Link>
+                            <Link href="/analytics" className="text-sm font-semibold leading-6 text-gray-900">
                                 {t('hero_button_secondary')} <span aria-hidden="true">→</span>
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>
