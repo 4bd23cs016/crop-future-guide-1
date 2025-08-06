@@ -95,7 +95,7 @@ export function AnalyticsDashboard() {
                     <ul className="list-disc pl-5 space-y-1 text-base">
                         {yieldData.filter(d => d.District === district).map(cropData => (
                         <li key={cropData.Crop}>
-                            <span className="font-semibold">{t(cropData.Crop)}:</span> {cropData.Yield} {t('ad_tonnes_per_hectare')}
+                            <span className="font-semibold">{t(cropData.Crop)}:</span> {cropData.Yield} {t('ad_tonnes_per_hectare')} - <span className="text-primary font-medium">₹{cropData.Price}/{t('ad_kg')}</span>
                         </li>
                         ))}
                     </ul>
