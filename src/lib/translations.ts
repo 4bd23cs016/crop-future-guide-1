@@ -1,0 +1,47 @@
+
+const translations = {
+  en: {
+    title: 'Crop Future Guide',
+    subtitle: 'Smart farming decisions',
+    dashboard: 'Dashboard',
+    analytics: 'Analytics',
+    community: 'Community',
+    get_started: 'Get Started',
+    hero_title: 'Predict Crop Prices, <span class="text-primary">Maximize Profits</span>',
+    hero_subtitle: 'Make intelligent farming decisions with AI-powered price predictions, market analysis, and regional insights. Reduce losses and boost profitability.',
+    hero_button_primary: 'Start Predicting Prices',
+    hero_button_secondary: 'View Market Insights',
+    deeper_analysis_title: 'Deeper Analysis',
+    footer_rights: 'All rights reserved.',
+  },
+  hi: {
+    title: 'फसल भविष्य गाइड',
+    subtitle: 'स्मार्ट खेती के निर्णय',
+    dashboard: 'डैशबोर्ड',
+    analytics: 'एनालिटिक्स',
+    community: 'समुदाय',
+    get_started: 'शुरू हो जाओ',
+    hero_title: 'फसल की कीमतों का अनुमान लगाएं, <span class="text-primary">मुनाफा अधिकतम करें</span>',
+    hero_subtitle: 'एआई-संचालित मूल्य भविष्यवाणियों, बाजार विश्लेषण और क्षेत्रीय अंतर्दृष्टि के साथ बुद्धिमान खेती के निर्णय लें। नुकसान कम करें और लाभप्रदता बढ़ाएं।',
+    hero_button_primary: 'कीमतों का अनुमान लगाना शुरू करें',
+    hero_button_secondary: 'बाजार अंतर्दृष्टि देखें',
+    deeper_analysis_title: 'गहरा विश्लेषण',
+    footer_rights: 'सभी अधिकार सुरक्षित।',
+  },
+  ta: {
+    title: 'பயிர் எதிர்கால வழிகாட்டி',
+    subtitle: 'திறமையான விவசாய முடிவுகள்',
+    dashboard: 'டாஷ்போர்டு',
+    analytics: 'பகுப்பாய்வு',
+    community: 'சமூகம்',
+    get_started: 'தொடங்கவும்',
+    hero_title: 'பயிர் விலைகளை கணிக்கவும், <span class="text-primary">இலாபத்தை அதிகரிக்கவும்</span>',
+    hero_subtitle: 'AI-இயங்கும் விலை கணிப்புகள், சந்தை பகுப்பாய்வு மற்றும் பிராந்திய நுண்ணறிவுகளுடன் புத்திசாலித்தனமான விவசாய முடிவுகளை எடுங்கள்। இழப்புகளைக் குறைத்து லாபத்தை அதிகரிக்கவும்।',
+    hero_button_primary: 'விலைகளை கணிக்கத் தொடங்குங்கள்',
+    hero_button_secondary: 'சந்தை நுண்ணறிவுகளைக் காண்க',
+    deeper_analysis_title: 'ஆழமான பகுப்பாய்வு',
+    footer_rights: 'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
+  },
+};
+
+export default translations;

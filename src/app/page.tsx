@@ -1,14 +1,18 @@
 
+'use client';
+
 import { CropPricePredictor } from "@/components/crop-price-predictor";
-import { FarmForecaster } from "@/components/farm-forecaster";
 import { RegionalMarketAnalysis } from "@/components/regional-market-analysis";
 import { RegionalMarketAnalysisView } from "@/components/regional-market-analysis-view";
 import { SmartCropRecommendations } from "@/components/smart-crop-recommendations";
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Leaf } from "lucide-react";
+import { useLanguage } from '@/hooks/use-language';
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export default function Home() {
+  const { t } = useLanguage();
   return (
     <div className="flex flex-col min-h-screen bg-background">
        <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
@@ -19,18 +23,18 @@ export default function Home() {
                 <Leaf className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <span className="text-xl font-bold text-gray-900">Crop Future Guide</span>
-                <p className="text-sm text-gray-600">Smart farming decisions</p>
+                <span className="text-xl font-bold text-gray-900">{t('title')}</span>
+                <p className="text-sm text-gray-600">{t('subtitle')}</p>
               </div>
             </a>
           </div>
           <div className="hidden lg:flex lg:gap-x-12">
-            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">Dashboard</a>
-            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">Analytics</a>
-            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">Community</a>
+            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">{t('dashboard')}</a>
+            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">{t('analytics')}</a>
+            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">{t('community')}</a>
           </div>
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-             <Button variant="gradient">Get Started</Button>
+          <div className="flex lg:flex-1 lg:justify-end items-center gap-4">
+             <LanguageSwitcher />
           </div>
         </div>
       </header>
@@ -52,15 +56,15 @@ export default function Home() {
             <div className="py-24 sm:py-32 lg:py-40">
                 <div className="container mx-auto px-6 lg:px-8">
                     <div className="max-w-2xl mx-auto text-center">
-                        <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-                        Predict Crop Prices, <span className="text-primary">Maximize Profits</span>
-                        </h1>
+                        <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl"
+                            dangerouslySetInnerHTML={{ __html: t('hero_title') }}
+                        />
                         <p className="mt-6 text-lg leading-8 text-gray-600">
-                        Make intelligent farming decisions with AI-powered price predictions, market analysis, and regional insights. Reduce losses and boost profitability.
+                            {t('hero_subtitle')}
                         </p>
                         <div className="mt-10 flex items-center justify-center gap-x-6">
-                            <Button size="lg" variant="gradient">Start Predicting Prices</Button>
-                            <Button size="lg" variant="outline">View Market Insights</Button>
+                            <Button size="lg" variant="gradient">{t('hero_button_primary')}</Button>
+                            <Button size="lg" variant="outline">{t('hero_button_secondary')}</Button>
                         </div>
                     </div>
                 </div>
@@ -71,7 +75,7 @@ export default function Home() {
             <RegionalMarketAnalysisView />
             <SmartCropRecommendations />
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-8">Deeper Analysis</h2>
+              <h2 className="text-3xl font-bold text-center mb-8">{t('deeper_analysis_title')}</h2>
               <Accordion type="single" collapsible defaultValue="item-1" className="space-y-8">
                 <CropPricePredictor />
                 <RegionalMarketAnalysis />
@@ -82,7 +86,7 @@ export default function Home() {
 
       <footer className="bg-background border-t mt-16">
         <div className="container mx-auto py-6 px-6 lg:px-8 text-center text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} Crop Future Guide. All rights reserved.
+          &copy; {new Date().getFullYear()} {t('title')}. {t('footer_rights')}
         </div>
       </footer>
     </div>
