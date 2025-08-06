@@ -202,7 +202,7 @@ export default function QualityPage() {
                           </CardContent>
                       </Card>
 
-                      {result.fertilizerRecommendation && (
+                      {result.fertilizerRecommendation && result.fertilizerRecommendation.name && (
                         <Card className="bg-blue-50 border-blue-200">
                           <CardHeader>
                             <CardTitle className="text-base flex items-center gap-2">
@@ -214,7 +214,11 @@ export default function QualityPage() {
                           <CardContent className="space-y-4">
                             <p className="text-sm">{result.fertilizerRecommendation.description}</p>
                              <Button asChild className="w-full" variant="gradient">
-                                <a href={result.fertilizerRecommendation.purchaseLink} target="_blank" rel="noopener noreferrer">
+                                <a 
+                                  href={`https://www.google.com/search?q=buy+${encodeURIComponent(result.fertilizerRecommendation.name)}+fertilizer`} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer"
+                                >
                                   {t('cq_buy_now')}
                                 </a>
                               </Button>
