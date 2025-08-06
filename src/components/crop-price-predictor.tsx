@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -14,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "@/hooks/use-language";
 
 const formSchema = z.object({
   cropName: z.string().min(1, "Please select a crop."),
@@ -27,6 +29,7 @@ export function CropPricePredictor() {
   const [prediction, setPrediction] = useState<PredictCropPriceOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -47,8 +50,8 @@ export function CropPricePredictor() {
       console.error("Prediction failed:", error);
       toast({
         variant: "destructive",
-        title: "Uh oh! Something went wrong.",
-        description: "There was a problem with the prediction. Please try again.",
+        title: t('cpp_error_title'),
+        description: t('cpp_error_description'),
       });
     } finally {
       setIsLoading(false);
@@ -62,9 +65,9 @@ export function CropPricePredictor() {
           <div className="flex items-center gap-4">
             <TrendingUp className="h-8 w-8 text-primary" />
             <div>
-              <h3 className="text-xl font-semibold">Crop Price Prediction</h3>
+              <h3 className="text-xl font-semibold">{t('cpp_title')}</h3>
               <p className="text-sm text-muted-foreground">
-                Enter your crop details to get price predictions and profitability insights
+                {t('cpp_description')}
               </p>
             </div>
           </div>
@@ -78,19 +81,19 @@ export function CropPricePredictor() {
                   name="cropName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Select Crop</FormLabel>
+                      <FormLabel>{t('cpp_select_crop')}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Choose a crop to analyze" />
+                            <SelectValue placeholder={t('cpp_choose_crop')} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="wheat">Wheat</SelectItem>
-                          <SelectItem value="rice">Rice</SelectItem>
-                          <SelectItem value="maize">Maize</SelectItem>
-                          <SelectItem value="sugarcane">Sugarcane</SelectItem>
-                          <SelectItem value="cotton">Cotton</SelectItem>
+                          <SelectItem value="wheat">{t('common_wheat')}</SelectItem>
+                          <SelectItem value="rice">{t('common_rice')}</SelectItem>
+                          <SelectItem value="maize">{t('common_maize')}</SelectItem>
+                          <SelectItem value="sugarcane">{t('common_sugarcane')}</SelectItem>
+                          <SelectItem value="cotton">{t('common_cotton')}</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -102,9 +105,9 @@ export function CropPricePredictor() {
                   name="location"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Location</FormLabel>
+                      <FormLabel>{t('cpp_location')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="Enter your district/state" {...field} />
+                        <Input placeholder={t('cpp_location_placeholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -115,9 +118,9 @@ export function CropPricePredictor() {
                   name="landSize"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Land Size (Hectares)</FormLabel>
+                      <FormLabel>{t('cpp_land_size')}</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="Enter land size" {...field} />
+                        <Input type="number" placeholder={t('cpp_land_size_placeholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -128,10 +131,10 @@ export function CropPricePredictor() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Predicting...
+                    {t('cpp_predicting')}
                   </>
                 ) : (
-                  "Predict Price"
+                  t('cpp_predict_price')
                 )}
               </Button>
             </form>
@@ -149,45 +152,45 @@ export function CropPricePredictor() {
                 <div className="grid md:grid-cols-3 gap-6">
                     <Card className="shadow-md">
                       <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Predicted Price</CardTitle>
+                        <CardTitle className="text-sm font-medium">{t('cpp_predicted_price')}</CardTitle>
                         <TrendingUp className="h-4 w-4 text-muted-foreground" />
                       </CardHeader>
                       <CardContent>
                         <div className="text-2xl font-bold text-primary">
                           ₹{prediction.predictedPrice.toFixed(2)}{" "}
-                          <span className="text-sm font-normal text-muted-foreground">per quintal</span>
+                          <span className="text-sm font-normal text-muted-foreground">{t('cpp_per_quintal')}</span>
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          Estimated price at harvest time.
+                          {t('cpp_estimated_price')}
                         </p>
                       </CardContent>
                     </Card>
                     <Card className="shadow-md">
                       <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Time to Harvest</CardTitle>
+                        <CardTitle className="text-sm font-medium">{t('cpp_time_to_harvest')}</CardTitle>
                         <Clock className="h-4 w-4 text-muted-foreground" />
                       </CardHeader>
                       <CardContent>
                         <div className="text-2xl font-bold text-primary">
-                          {prediction.timeToHarvest} days
+                          {prediction.timeToHarvest} {t('cpp_days')}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          Estimated time until crop is ready.
+                          {t('cpp_estimated_time')}
                         </p>
                       </CardContent>
                     </Card>
                     <Card className="shadow-md">
                       <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Predicted Yield</CardTitle>
+                        <CardTitle className="text-sm font-medium">{t('cpp_predicted_yield')}</CardTitle>
                         <Wheat className="h-4 w-4 text-muted-foreground" />
                       </CardHeader>
                       <CardContent>
                         <div className="text-2xl font-bold text-primary">
                           {prediction.predictedYield.toFixed(2)}{" "}
-                          <span className="text-sm font-normal text-muted-foreground">quintals/hectare</span>
+                          <span className="text-sm font-normal text-muted-foreground">{t('cpp_quintals_hectare')}</span>
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          Estimated yield from your farm.
+                         {t('cpp_estimated_yield')}
                         </p>
                       </CardContent>
                     </Card>
@@ -196,7 +199,7 @@ export function CropPricePredictor() {
                   <CardHeader className="flex flex-row items-center gap-2 pb-2">
                     <Lightbulb className="h-4 w-4 text-accent-foreground/70" />
                     <CardTitle className="text-sm font-medium text-accent-foreground/80">
-                      Profitability Suggestion
+                      {t('cpp_suggestion')}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>

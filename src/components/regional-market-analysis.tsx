@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -14,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "@/hooks/use-language";
 
 const formSchema = z.object({
   cropName: z.string().min(1, "Please select a crop."),
@@ -26,6 +28,7 @@ export function RegionalMarketAnalysis() {
   const [suggestion, setSuggestion] = useState<SuggestOptimalCropOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -45,8 +48,8 @@ export function RegionalMarketAnalysis() {
       console.error("Suggestion failed:", error);
       toast({
         variant: "destructive",
-        title: "Uh oh! Something went wrong.",
-        description: "There was a problem with the analysis. Please try again.",
+        title: t('cpp_error_title'),
+        description: t('rma_error_description'),
       });
     } finally {
       setIsLoading(false);
@@ -60,9 +63,9 @@ export function RegionalMarketAnalysis() {
           <div className="flex items-center gap-4">
             <BarChart className="h-8 w-8 text-primary" />
             <div>
-              <h3 className="text-xl font-semibold">Regional Market Analysis</h3>
+              <h3 className="text-xl font-semibold">{t('rma_title')}</h3>
               <p className="text-sm text-muted-foreground">
-                Current farming patterns and market demand in your region
+                {t('rma_description')}
               </p>
             </div>
           </div>
@@ -76,22 +79,22 @@ export function RegionalMarketAnalysis() {
                   name="cropName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Your Planned Crop</FormLabel>
+                      <FormLabel>{t('rma_your_crop')}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Choose a crop" />
+                            <SelectValue placeholder={t('rma_choose_crop')} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="wheat">Wheat</SelectItem>
-                          <SelectItem value="rice">Rice</SelectItem>
-                          <SelectItem value="maize">Maize</SelectItem>
-                          <SelectItem value="sugarcane">Sugarcane</SelectItem>
-                          <SelectItem value="cotton">Cotton</SelectItem>
-                           <SelectItem value="tomato">Tomato</SelectItem>
-                           <SelectItem value="potato">Potato</SelectItem>
-                           <SelectItem value="onion">Onion</SelectItem>
+                          <SelectItem value="wheat">{t('common_wheat')}</SelectItem>
+                          <SelectItem value="rice">{t('common_rice')}</SelectItem>
+                          <SelectItem value="maize">{t('common_maize')}</SelectItem>
+                          <SelectItem value="sugarcane">{t('common_sugarcane')}</SelectItem>
+                          <SelectItem value="cotton">{t('common_cotton')}</SelectItem>
+                           <SelectItem value="tomato">{t('common_tomato')}</SelectItem>
+                           <SelectItem value="potato">{t('common_potato')}</SelectItem>
+                           <SelectItem value="onion">{t('common_onion')}</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -103,9 +106,9 @@ export function RegionalMarketAnalysis() {
                   name="location"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Your Location</FormLabel>
+                      <FormLabel>{t('rma_your_location')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="Enter your district/state" {...field} />
+                        <Input placeholder={t('cpp_location_placeholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -116,10 +119,10 @@ export function RegionalMarketAnalysis() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Analyzing...
+                    {t('rma_analyzing')}
                   </>
                 ) : (
-                  "Analyze Market"
+                  t('rma_analyze_market')
                 )}
               </Button>
             </form>
@@ -138,7 +141,7 @@ export function RegionalMarketAnalysis() {
                   <CardHeader className="flex flex-row items-center gap-2 pb-2">
                     <Lightbulb className="h-4 w-4 text-accent-foreground/70" />
                     <CardTitle className="text-sm font-medium text-accent-foreground/80">
-                      Optimal Crop Suggestion
+                      {t('rma_suggestion')}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>

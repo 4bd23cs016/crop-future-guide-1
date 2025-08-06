@@ -10,18 +10,20 @@ import { Loader2, Leaf, Star, Clock, CheckCircle } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/card";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "@/hooks/use-language";
 
 const RiskBadge = ({
   riskLevel,
 }: {
   riskLevel: "low" | "medium" | "high";
 }) => {
+  const { t } = useLanguage();
   const baseClasses = "capitalize font-bold text-xs";
   if (riskLevel === "high")
-    return <Badge variant="destructive" className={baseClasses}>{riskLevel} risk</Badge>;
+    return <Badge variant="destructive" className={baseClasses}>{t('scr_high_risk')}</Badge>;
   if (riskLevel === "medium")
-    return <Badge variant="secondary" className={`${baseClasses} bg-yellow-400 text-yellow-900`}>{riskLevel} risk</Badge>;
-  return <Badge variant="secondary" className={`${baseClasses} bg-green-500 text-white`}>{riskLevel} risk</Badge>;
+    return <Badge variant="secondary" className={`${baseClasses} bg-yellow-400 text-yellow-900`}>{t('scr_medium_risk')}</Badge>;
+  return <Badge variant="secondary" className={`${baseClasses} bg-green-500 text-white`}>{t('scr_low_risk')}</Badge>;
 };
 
 export function SmartCropRecommendations() {
@@ -30,6 +32,7 @@ export function SmartCropRecommendations() {
   );
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const fetchRecommendations = async () => {
@@ -43,22 +46,21 @@ export function SmartCropRecommendations() {
         console.error("Recommendations failed:", error);
         toast({
           variant: "destructive",
-          title: "Uh oh! Something went wrong.",
-          description:
-            "There was a problem fetching crop recommendations. Please try again later.",
+          title: t('cpp_error_title'),
+          description: t('scr_error_description'),
         });
       } finally {
         setIsLoading(false);
       }
     };
     fetchRecommendations();
-  }, [toast]);
+  }, [toast, t]);
 
   return (
     <div className="w-full">
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold">Smart Crop Recommendations</h2>
-        <p className="text-muted-foreground mt-2">AI-powered suggestions based on market analysis and regional data</p>
+        <h2 className="text-3xl font-bold">{t('scr_title')}</h2>
+        <p className="text-muted-foreground mt-2">{t('scr_description')}</p>
       </div>
 
         {isLoading ? (
@@ -85,29 +87,29 @@ export function SmartCropRecommendations() {
                             </div>
                             <RiskBadge riskLevel={item.riskLevel} />
                         </div>
-                         <CardDescription>Recommended based on current market conditions</CardDescription>
+                         <CardDescription>{t('scr_recommended')}</CardDescription>
                     </CardHeader>
                     <CardContent className="flex flex-col flex-grow">
                         <div className="bg-primary/5 rounded-lg p-4 mb-4">
                             <div className="flex justify-between items-center">
-                                <span className="text-sm font-medium text-muted-foreground">Profit Score</span>
+                                <span className="text-sm font-medium text-muted-foreground">{t('scr_profit_score')}</span>
                                 <span className="text-2xl font-bold text-primary">{item.profitScore}<span className="text-sm font-normal">/100</span></span>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-4 mb-6 text-center">
                             <div>
-                                <p className="text-sm text-muted-foreground flex items-center justify-center gap-1"><Clock className="h-4 w-4" /> Growth Time</p>
-                                <p className="font-bold text-lg">{item.growthTime} days</p>
+                                <p className="text-sm text-muted-foreground flex items-center justify-center gap-1"><Clock className="h-4 w-4" /> {t('scr_growth_time')}</p>
+                                <p className="font-bold text-lg">{item.growthTime} {t('cpp_days')}</p>
                             </div>
                              <div>
-                                <p className="text-sm text-muted-foreground">Expected Profit</p>
+                                <p className="text-sm text-muted-foreground">{t('scr_expected_profit')}</p>
                                 <p className="font-bold text-lg">₹{item.expectedProfit.toLocaleString()}</p>
                             </div>
                         </div>
 
                         <div className="mt-auto">
-                            <h4 className="font-semibold mb-2">Why this crop?</h4>
+                            <h4 className="font-semibold mb-2">{t('scr_why_crop')}</h4>
                             <ul className="space-y-2 text-sm">
                                 {item.reasons.map(reason => (
                                     <li key={reason} className="flex items-start gap-2">
@@ -127,4 +129,3 @@ export function SmartCropRecommendations() {
     </div>
   );
 }
-

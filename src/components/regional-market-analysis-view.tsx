@@ -1,3 +1,4 @@
+
 "use client";
 import { useState, useEffect } from "react";
 import {
@@ -10,6 +11,7 @@ import { Badge } from "./ui/badge";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/card";
 import { Progress } from "./ui/progress";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "@/hooks/use-language";
 
 const TrendIcon = ({ trend }: { trend: "up" | "down" | "stable" }) => {
   if (trend === "up")
@@ -24,12 +26,13 @@ const VolatilityBadge = ({
 }: {
   volatility: "high" | "medium" | "low";
 }) => {
+  const { t } = useLanguage();
   const baseClasses = "capitalize";
   if (volatility === "high")
-    return <Badge variant="destructive" className={baseClasses}>{volatility} volatility</Badge>;
+    return <Badge variant="destructive" className={baseClasses}>{t('rmav_high_volatility')}</Badge>;
   if (volatility === "medium")
-    return <Badge variant="secondary" className={`${baseClasses} bg-yellow-400 text-yellow-900`}>{volatility} volatility</Badge>;
-  return <Badge variant="secondary" className={`${baseClasses} bg-green-200 text-green-900`}>{volatility} volatility</Badge>;
+    return <Badge variant="secondary" className={`${baseClasses} bg-yellow-400 text-yellow-900`}>{t('rmav_medium_volatility')}</Badge>;
+  return <Badge variant="secondary" className={`${baseClasses} bg-green-200 text-green-900`}>{t('rmav_low_volatility')}</Badge>;
 };
 
 export function RegionalMarketAnalysisView() {
@@ -38,6 +41,7 @@ export function RegionalMarketAnalysisView() {
   );
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const fetchAnalysis = async () => {
@@ -51,16 +55,15 @@ export function RegionalMarketAnalysisView() {
         console.error("Analysis failed:", error);
         toast({
           variant: "destructive",
-          title: "Uh oh! Something went wrong.",
-          description:
-            "There was a problem fetching the market analysis. Please try again later.",
+          title: t('cpp_error_title'),
+          description: t('rmav_error_description'),
         });
       } finally {
         setIsLoading(false);
       }
     };
     fetchAnalysis();
-  }, [toast]);
+  }, [toast, t]);
 
   return (
     <Card className="w-full shadow-lg border-2 border-primary/10">
@@ -68,9 +71,9 @@ export function RegionalMarketAnalysisView() {
         <div className="flex items-center gap-4">
             <BarChart className="h-8 w-8 text-primary" />
             <div>
-              <CardTitle className="text-xl font-semibold">Regional Market Analysis</CardTitle>
+              <CardTitle className="text-xl font-semibold">{t('rmav_title')}</CardTitle>
               <CardDescription className="text-sm text-muted-foreground">
-                Current farming patterns and market demand in your region
+                {t('rmav_description')}
               </CardDescription>
             </div>
           </div>
@@ -99,7 +102,7 @@ export function RegionalMarketAnalysisView() {
                         </div>
                         <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
                            <Users className="h-4 w-4" />
-                           <span>{item.farmersCount.toLocaleString()} farmers</span>
+                           <span>{item.farmersCount.toLocaleString()} {t('rmav_farmers')}</span>
                         </div>
                          <div className="mt-2">
                             <VolatilityBadge volatility={item.volatility} />
@@ -108,7 +111,7 @@ export function RegionalMarketAnalysisView() {
                       <div className="md:col-span-2">
                         <div className="flex flex-col gap-1">
                             <div className="flex justify-between items-center">
-                                <span className="text-sm font-medium">Demand Level</span>
+                                <span className="text-sm font-medium">{t('rmav_demand_level')}</span>
                                 <span className="text-sm font-bold text-primary">{item.demandLevel}%</span>
                             </div>
                             <Progress value={item.demandLevel} className="h-2" />
