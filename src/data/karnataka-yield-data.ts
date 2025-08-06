@@ -21,26 +21,20 @@ type YieldData = {
     Yield: number;
 };
 
-// Mock data generation
+const specificYields: Omit<YieldData, 'District'>[] = [
+    { Crop: "Rice", Yield: 9.6 },
+    { Crop: "Jowar", Yield: 6.6 },
+    { Crop: "Ragi", Yield: 5.6 },
+    { Crop: "Maize", Yield: 5.8 },
+    { Crop: "Groundnut", Yield: 3.3 },
+    { Crop: "Cotton", Yield: 2.9 },
+    { Crop: "Sugarcane", Yield: 13.4 }
+];
+
+// Static data generation
 export const yieldData: YieldData[] = districts.flatMap(district => 
-    crops.map(crop => {
-        let baseYield = 5;
-        if (crop === 'Rice') baseYield = 10;
-        if (crop === 'Jowar') baseYield = 8;
-        if (crop === 'Ragi') baseYield = 4;
-        if (crop === 'Maize') baseYield = 6;
-        if (crop === 'Groundnut') baseYield = 3;
-        if (crop === 'Cotton') baseYield = 2;
-        if (crop === 'Sugarcane') baseYield = 15;
-        
-        // Add some random variation
-        const randomFactor = (Math.random() - 0.5) * 4; // between -2 and 2
-        const yieldValue = parseFloat((baseYield + randomFactor).toFixed(1));
-        
-        return {
-            District: district,
-            Crop: crop,
-            Yield: Math.max(0.5, yieldValue) // Ensure yield is not negative
-        };
-    })
+    specificYields.map(cropYield => ({
+        District: district,
+        ...cropYield
+    }))
 );
