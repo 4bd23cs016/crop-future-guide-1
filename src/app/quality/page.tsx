@@ -4,7 +4,7 @@
 import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Leaf, Upload, Loader2, CheckCircle, AlertTriangle, Lightbulb, BadgeCheck, X, List } from 'lucide-react';
+import { Leaf, Upload, Loader2, CheckCircle, AlertTriangle, Lightbulb, BadgeCheck, X, List, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { useLanguage } from '@/hooks/use-language';
@@ -72,6 +72,8 @@ export default function QualityPage() {
       setIsLoading(false);
     }
   };
+
+  const isCropDetected = result && result.qualityScore > 0;
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
@@ -150,55 +152,62 @@ export default function QualityPage() {
                   transition={{ duration: 0.5 }}
                 >
                   <h3 className="text-lg font-semibold text-center mb-4">{t('cq_results_title')}</h3>
-                  <div className="space-y-4">
-                     <Card>
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">{t('cq_quality_score')}</CardTitle>
-                            <BadgeCheck className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold text-primary">{result.qualityScore}%</div>
-                            <Progress value={result.qualityScore} className="h-2 mt-2" />
-                        </CardContent>
-                     </Card>
-                    
-                    <Card>
-                         <CardHeader className="flex flex-row items-center gap-2 pb-2">
-                            {result.isHealthy ? <CheckCircle className="h-4 w-4 text-green-500" /> : <AlertTriangle className="h-4 w-4 text-yellow-500" />}
-                            <CardTitle className="text-sm font-medium">{t('cq_health_status')}</CardTitle>
-                         </CardHeader>
-                         <CardContent>
-                             <Badge variant={result.isHealthy ? 'default' : 'destructive'} className={result.isHealthy ? `bg-green-500` : ''}>
-                                {result.isHealthy ? t('cq_healthy') : t('cq_issues_detected')}
-                            </Badge>
-                         </CardContent>
-                    </Card>
+                  {isCropDetected ? (
+                    <div className="space-y-4">
+                      <Card>
+                          <CardHeader className="flex flex-row items-center justify-between pb-2">
+                              <CardTitle className="text-sm font-medium">{t('cq_quality_score')}</CardTitle>
+                              <BadgeCheck className="h-4 w-4 text-muted-foreground" />
+                          </CardHeader>
+                          <CardContent>
+                              <div className="text-2xl font-bold text-primary">{result.qualityScore}%</div>
+                              <Progress value={result.qualityScore} className="h-2 mt-2" />
+                          </CardContent>
+                      </Card>
+                      
+                      <Card>
+                          <CardHeader className="flex flex-row items-center gap-2 pb-2">
+                              {result.isHealthy ? <CheckCircle className="h-4 w-4 text-green-500" /> : <AlertTriangle className="h-4 w-4 text-yellow-500" />}
+                              <CardTitle className="text-sm font-medium">{t('cq_health_status')}</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                              <Badge variant={result.isHealthy ? 'default' : 'destructive'} className={result.isHealthy ? `bg-green-500` : ''}>
+                                  {result.isHealthy ? t('cq_healthy') : t('cq_issues_detected')}
+                              </Badge>
+                          </CardContent>
+                      </Card>
 
-
-                    {result.detectedIssues && result.detectedIssues.length > 0 && (
-                        <Card>
-                             <CardHeader className="flex flex-row items-center gap-2 pb-2">
-                                <List className="h-4 w-4 text-muted-foreground" />
-                                <CardTitle className="text-sm font-medium">{t('cq_detected_issues')}</CardTitle>
-                             </CardHeader>
-                             <CardContent>
-                                <ul className="list-disc pl-5 space-y-1">
-                                    {result.detectedIssues.map((issue, i) => <li key={i}>{issue}</li>)}
-                                </ul>
-                             </CardContent>
-                        </Card>
-                    )}
-                    
-                    <Card className="bg-accent/50">
-                         <CardHeader className="flex flex-row items-center gap-2 pb-2">
-                            <Lightbulb className="h-4 w-4 text-muted-foreground" />
-                            <CardTitle className="text-sm font-medium">{t('cq_recommendations')}</CardTitle>
-                         </CardHeader>
-                         <CardContent>
-                           <p>{result.recommendations}</p>
-                         </CardContent>
+                      {result.detectedIssues && result.detectedIssues.length > 0 && (
+                          <Card>
+                              <CardHeader className="flex flex-row items-center gap-2 pb-2">
+                                  <List className="h-4 w-4 text-muted-foreground" />
+                                  <CardTitle className="text-sm font-medium">{t('cq_detected_issues')}</CardTitle>
+                              </CardHeader>
+                              <CardContent>
+                                  <ul className="list-disc pl-5 space-y-1">
+                                      {result.detectedIssues.map((issue, i) => <li key={i}>{issue}</li>)}
+                                  </ul>
+                              </CardContent>
+                          </Card>
+                      )}
+                      
+                      <Card className="bg-accent/50">
+                          <CardHeader className="flex flex-row items-center gap-2 pb-2">
+                              <Lightbulb className="h-4 w-4 text-muted-foreground" />
+                              <CardTitle className="text-sm font-medium">{t('cq_recommendations')}</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <p>{result.recommendations}</p>
+                          </CardContent>
+                      </Card>
+                    </div>
+                  ) : (
+                     <Card className="p-4 flex flex-col items-center text-center bg-red-50 border-red-200">
+                        <AlertCircle className="h-8 w-8 mb-2 text-red-600" />
+                        <h4 className="font-semibold text-lg text-red-800">{t('ic_result_not_crop')}</h4>
+                        <p className="text-sm text-red-700">{result.recommendations}</p>
                     </Card>
-                  </div>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
