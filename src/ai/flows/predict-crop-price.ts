@@ -1,0 +1,60 @@
+'use server';
+
+/**
+ * @fileOverview Predicts the price of a crop at its estimated harvest time.
+ *
+ * - predictCropPrice - A function that predicts the crop price.
+ * - PredictCropPriceInput - The input type for the predictCropPrice function.
+ * - PredictCropPriceOutput - The return type for the predictCropPrice function.
+ */
+
+import {ai} from '@/ai/genkit';
+import {z} from 'genkit';
+
+const PredictCropPriceInputSchema = z.object({
+  cropName: z.string().describe('The name of the crop to predict the price for.'),
+  location: z.string().describe('The location where the crop will be grown.'),
+});
+export type PredictCropPriceInput = z.infer<typeof PredictCropPriceInputSchema>;
+
+const PredictCropPriceOutputSchema = z.object({
+  predictedPrice: z
+    .number()
+    .describe('The predicted price of the crop at harvest time.'),
+  timeToHarvest: z
+    .number()
+    .describe('The estimated time in days until the crop is ready for harvest.'),
+  suggestion: z
+    .string()
+    .describe('Suggestion of alternative crops that could yield better profits'),
+});
+export type PredictCropPriceOutput = z.infer<typeof PredictCropPriceOutputSchema>;
+
+export async function predictCropPrice(input: PredictCropPriceInput): Promise<PredictCropPriceOutput> {
+  return predictCropPriceFlow(input);
+}
+
+const prompt = ai.definePrompt({
+  name: 'predictCropPricePrompt',
+  input: {schema: PredictCropPriceInputSchema},
+  output: {schema: PredictCropPriceOutputSchema},
+  prompt: `You are an expert in agricultural economics. You will predict the price of a crop at its harvest time, and the time to harvest, given the crop name and location.
+
+Crop Name: {{{cropName}}}
+Location: {{{location}}}
+
+You will also suggest alternative crops that could yield better profits, considering current market trends and local farming activities.
+`,
+});
+
+const predictCropPriceFlow = ai.defineFlow(
+  {
+    name: 'predictCropPriceFlow',
+    inputSchema: PredictCropPriceInputSchema,
+    outputSchema: PredictCropPriceOutputSchema,
+  },
+  async input => {
+    const {output} = await prompt(input);
+    return output!;
+  }
+);
