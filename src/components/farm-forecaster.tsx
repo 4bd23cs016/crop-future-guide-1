@@ -111,7 +111,7 @@ export function FarmForecaster() {
                     <FormItem>
                       <FormLabel className="font-headline text-base">Farm Location</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Napa Valley, California" {...field} />
+                        <Input placeholder="e.g., Nashik, Maharashtra" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
