@@ -4,8 +4,10 @@ import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Leaf } from "lucide-react";
 import Link from "next/link";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function AnalyticsPage() {
+  const { t } = useLanguage();
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
@@ -16,17 +18,18 @@ export default function AnalyticsPage() {
                 <Leaf className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <span className="text-xl font-bold text-gray-900">Crop Future Guide</span>
-                <p className="text-sm text-gray-600">Smart farming decisions</p>
+                <span className="text-xl font-bold text-gray-900">{t('title')}</span>
+                <p className="text-sm text-gray-600">{t('subtitle')}</p>
               </div>
             </Link>
           </div>
           <div className="hidden lg:flex lg:gap-x-12">
-            <Link href="/" className="text-sm font-semibold leading-6 text-gray-900">Dashboard</Link>
-            <Link href="/analytics" className="text-sm font-semibold leading-6 text-gray-900">Analytics</Link>
-            <a href="https://whatsapp.com/channel/0029Van3ZFSBFLgWzBoJof27" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold leading-6 text-gray-900">Community</a>
-            <Link href="/identify" className="text-sm font-semibold leading-6 text-gray-900">Identify Crop</Link>
-            <Link href="/quality" className="text-sm font-semibold leading-6 text-gray-900">Crop Quality</Link>
+            <Link href="/" className="text-sm font-semibold leading-6 text-gray-900">{t('dashboard')}</Link>
+            <Link href="/analytics" className="text-sm font-semibold leading-6 text-gray-900">{t('analytics')}</Link>
+            <a href="https://whatsapp.com/channel/0029Van3ZFSBFLgWzBoJof27" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold leading-6 text-gray-900">{t('community')}</a>
+            <Link href="/identify" className="text-sm font-semibold leading-6 text-gray-900">{t('identify_crop')}</Link>
+            <Link href="/quality" className="text-sm font-semibold leading-6 text-gray-900">{t('crop_quality')}</Link>
+            <Link href="/suggestions" className="text-sm font-semibold leading-6 text-gray-900">{t('suggestions')}</Link>
           </div>
           <div className="flex lg:flex-1 lg:justify-end items-center gap-4">
              <LanguageSwitcher />
@@ -40,7 +43,7 @@ export default function AnalyticsPage() {
 
        <footer className="bg-background border-t mt-16">
         <div className="container mx-auto py-6 px-6 lg:px-8 text-center text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} Crop Future Guide. All rights reserved.
+          &copy; {new Date().getFullYear()} {t('title')}. {t('footer_rights')}
         </div>
       </footer>
     </div>
