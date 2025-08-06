@@ -1,0 +1,246 @@
+
+"use client";
+
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { getDetailedAnalysis } from "@/ai/flows/get-detailed-analysis-flow";
+import type { GetDetailedAnalysisOutput, GetDetailedAnalysisInput } from "@/ai/schemas/detailed-analysis-schemas";
+import { Button } from "@/components/ui/button";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
+import { Loader2, Leaf, MapPin, Sun, Droplets, Scaling, BarChart3, TrendingUp, Check, Shield, Star, Award } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/card";
+import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "@/hooks/use-language";
+import { z } from "zod";
+import { Badge } from "./ui/badge";
+import { Progress } from "./ui/progress";
+
+const formSchema = z.object({
+  cropName: z.string().optional(),
+  location: z.string().min(2, "Location is required."),
+  climate: z.string().min(2, "Climatic conditions are required."),
+  soil: z.string().min(2, "Soil conditions are required."),
+  landSize: z.coerce.number().min(0.1, "Land size must be a positive number."),
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+export function DetailedAnalysis() {
+  const [analysis, setAnalysis] = useState<GetDetailedAnalysisOutput | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+  const { t } = useLanguage();
+
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      cropName: "",
+      location: "",
+      climate: "",
+      soil: "",
+      landSize: 1,
+    },
+  });
+
+  const onSubmit = async (values: FormValues) => {
+    setIsLoading(true);
+    setAnalysis(null);
+    try {
+      const result = await getDetailedAnalysis(values);
+      setAnalysis(result);
+    } catch (error) {
+      console.error("Analysis failed:", error);
+      toast({
+        variant: "destructive",
+        title: t('cpp_error_title'),
+        description: t('da_error_description'),
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const ProfitPotentialBadge = ({ potential }: { potential: string }) => {
+      let colorClasses = "bg-gray-500 text-white";
+      if (potential.toLowerCase() === 'high') colorClasses = "bg-green-600 text-white";
+      if (potential.toLowerCase() === 'medium') colorClasses = "bg-yellow-500 text-white";
+      if (potential.toLowerCase() === 'low') colorClasses = "bg-red-600 text-white";
+
+      return <Badge className={colorClasses}>{potential}</Badge>
+  }
+
+  return (
+    <Card className="w-full shadow-lg border-2 border-primary/10">
+      <CardHeader>
+        <div className="flex items-center gap-4">
+            <BarChart3 className="h-8 w-8 text-primary" />
+            <div>
+              <CardTitle className="text-xl font-semibold">{t('da_title')}</CardTitle>
+              <CardDescription className="text-sm text-muted-foreground">
+                {t('da_description')}
+              </CardDescription>
+            </div>
+          </div>
+      </CardHeader>
+      <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                 <FormField
+                  control={form.control}
+                  name="cropName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-2"><Leaf className="h-4 w-4"/> {t('da_crop_name')}</FormLabel>
+                      <FormControl>
+                        <Input placeholder={t('da_crop_name_placeholder')} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="location"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {t('da_location')}</FormLabel>
+                      <FormControl>
+                        <Input placeholder={t('da_location_placeholder')} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="climate"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-2"><Sun className="h-4 w-4"/> {t('da_climate')}</FormLabel>
+                      <FormControl>
+                        <Input placeholder={t('da_climate_placeholder')} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="soil"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-2"><Droplets className="h-4 w-4"/> {t('da_soil')}</FormLabel>
+                      <FormControl>
+                        <Input placeholder={t('da_soil_placeholder')} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="landSize"
+                  render={({ field }) => (
+                    <FormItem className="md:col-span-2">
+                      <FormLabel className="flex items-center gap-2"><Scaling className="h-4 w-4"/> {t('da_land_size')}</FormLabel>
+                      <FormControl>
+                        <Input type="number" placeholder={t('da_land_size_placeholder')} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <Button type="submit" variant="gradient" size="lg" className="w-full" disabled={isLoading}>
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    {t('da_analyzing')}
+                  </>
+                ) : (
+                  t('da_predict_button')
+                )}
+              </Button>
+            </form>
+          </Form>
+
+           <AnimatePresence>
+            {analysis && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5 }}
+                className="mt-8 pt-8 border-t"
+              >
+                {analysis.prediction && (
+                    <>
+                        <h3 className="text-2xl font-bold text-center mb-6">{t('da_prediction_title')}: {analysis.prediction.cropName}</h3>
+                        <div className="grid md:grid-cols-2 gap-6">
+                            <Card>
+                                <CardHeader><CardTitle className="text-base flex items-center gap-2"><TrendingUp/> {t('da_estimated_price')}</CardTitle></CardHeader>
+                                <CardContent><p className="text-2xl font-bold text-primary">{analysis.prediction.estimatedPrice}</p></CardContent>
+                            </Card>
+                             <Card>
+                                <CardHeader><CardTitle className="text-base flex items-center gap-2"><Check/> {t('da_estimated_yield')}</CardTitle></CardHeader>
+                                <CardContent><p className="text-2xl font-bold">{analysis.prediction.estimatedYield}</p></CardContent>
+                            </Card>
+                             <Card>
+                                <CardHeader><CardTitle className="text-base flex items-center gap-2"><Star/> {t('da_suitability')}</CardTitle></CardHeader>
+                                <CardContent>
+                                    <div className="flex items-center gap-4">
+                                        <Progress value={analysis.prediction.seasonalSuitability} className="h-3" />
+                                        <span className="text-lg font-bold">{analysis.prediction.seasonalSuitability}%</span>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                            <Card>
+                                <CardHeader><CardTitle className="text-base flex items-center gap-2"><Shield/> {t('da_profit_potential')}</CardTitle></CardHeader>
+                                <CardContent><ProfitPotentialBadge potential={analysis.prediction.profitPotential} /></CardContent>
+                            </Card>
+                        </div>
+                    </>
+                )}
+                {analysis.suggestions && (
+                     <>
+                        <h3 className="text-2xl font-bold text-center mb-6">{t('da_suggestions_title')}</h3>
+                        <div className="space-y-4">
+                        {analysis.suggestions.map((s, i) => (
+                            <Card key={i} className="p-4">
+                                <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+                                    <div className="md:col-span-2">
+                                        <h4 className="font-bold text-lg text-primary flex items-center gap-2"><Award/> {s.cropName}</h4>
+                                        <p className="text-sm text-muted-foreground mt-1">{s.reason}</p>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <p className="text-sm font-medium">{t('da_estimated_price')}</p>
+                                        <p className="font-semibold">{s.estimatedPrice}</p>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <p className="text-sm font-medium">{t('da_suitability')}</p>
+                                        <div className="flex items-center gap-2">
+                                            <Progress value={s.seasonalSuitability} className="h-2 w-16" />
+                                            <span className="text-sm">{s.seasonalSuitability}%</span>
+                                        </div>
+                                    </div>
+                                     <div className="space-y-2">
+                                        <p className="text-sm font-medium">{t('da_profit_potential')}</p>
+                                        <ProfitPotentialBadge potential={s.profitPotential} />
+                                    </div>
+                                </div>
+                            </Card>
+                        ))}
+                        </div>
+                    </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+      </CardContent>
+    </Card>
+  );
+}

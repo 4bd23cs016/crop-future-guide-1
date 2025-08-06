@@ -1,16 +1,14 @@
 
 'use client';
 
-import { CropPricePredictor } from "@/components/crop-price-predictor";
-import { RegionalMarketAnalysis } from "@/components/regional-market-analysis";
 import { RegionalMarketAnalysisView } from "@/components/regional-market-analysis-view";
 import { SmartCropRecommendations } from "@/components/smart-crop-recommendations";
-import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Leaf } from "lucide-react";
 import { useLanguage } from '@/hooks/use-language';
 import { LanguageSwitcher } from "@/components/language-switcher";
 import Link from "next/link";
+import { DetailedAnalysis } from "@/components/detailed-analysis";
 
 export default function Home() {
   const { t } = useLanguage();
@@ -80,15 +78,9 @@ export default function Home() {
         </div>
         
         <div id="features" className="container mx-auto px-6 lg:px-8 mt-12 space-y-12">
+            <DetailedAnalysis />
             <RegionalMarketAnalysisView />
             <SmartCropRecommendations />
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-8">{t('deeper_analysis_title')}</h2>
-              <Accordion type="single" collapsible defaultValue="item-1" className="space-y-8">
-                <CropPricePredictor />
-                <RegionalMarketAnalysis />
-              </Accordion>
-            </div>
         </div>
       </main>
 
