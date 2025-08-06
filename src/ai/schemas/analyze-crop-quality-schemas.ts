@@ -19,7 +19,7 @@ export type AnalyzeCropQualityInput = z.infer<typeof AnalyzeCropQualityInputSche
 const FertilizerRecommendationSchema = z.object({
     name: z.string().describe("The name of the recommended fertilizer or treatment product."),
     description: z.string().describe("A brief description of how this product helps address the detected issues."),
-    purchaseLink: z.string().url().describe("A direct link to a product page where the farmer can purchase it.")
+    purchaseLink: z.string().describe("A direct link to a product page where the farmer can purchase it.")
 });
 
 // Output Schema
