@@ -14,10 +14,13 @@ export function AnalyticsDashboard() {
   const [chartType, setChartType] = useState<'bar' | 'line'>('bar');
   const { t } = useLanguage();
 
-  const transformedData = districts.map(district => {
-    const districtData: { name: string, [key: string]: any } = { name: district };
+  const translatedDistricts = districts.map(district => t(district));
+
+  const transformedData = translatedDistricts.map(translatedDistrict => {
+    const originalDistrictKey = districts.find(d => t(d) === translatedDistrict) || '';
+    const districtData: { name: string, [key: string]: any } = { name: translatedDistrict };
     yieldData
-      .filter(item => item.District === district)
+      .filter(item => item.District === originalDistrictKey)
       .forEach(item => {
         districtData[t(item.Crop)] = item.Yield;
       });
@@ -87,7 +90,7 @@ export function AnalyticsDashboard() {
                   transition={{ duration: 0.3, delay: index * 0.05 }}
                 >
                 <AccordionItem value={district} className="border rounded-md px-4">
-                    <AccordionTrigger className="text-lg font-semibold hover:no-underline">📍 {district}</AccordionTrigger>
+                    <AccordionTrigger className="text-lg font-semibold hover:no-underline">📍 {t(district)}</AccordionTrigger>
                     <AccordionContent>
                     <ul className="list-disc pl-5 space-y-1 text-base">
                         {yieldData.filter(d => d.District === district).map(cropData => (
