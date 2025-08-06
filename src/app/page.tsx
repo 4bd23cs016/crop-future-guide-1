@@ -3,6 +3,7 @@ import { CropPricePredictor } from "@/components/crop-price-predictor";
 import { FarmForecaster } from "@/components/farm-forecaster";
 import { RegionalMarketAnalysis } from "@/components/regional-market-analysis";
 import { RegionalMarketAnalysisView } from "@/components/regional-market-analysis-view";
+import { SmartCropRecommendations } from "@/components/smart-crop-recommendations";
 import { Accordion } from "@/components/ui/accordion";
 import { Leaf } from "lucide-react";
 
@@ -31,6 +32,9 @@ export default function Home() {
         </div>
         <div className="container mx-auto px-6 lg:px-8 mt-12">
             <RegionalMarketAnalysisView />
+        </div>
+        <div className="container mx-auto px-6 lg:px-8 mt-12">
+            <SmartCropRecommendations />
         </div>
         <div className="container mx-auto px-6 lg:px-8 mt-12">
           <h2 className="text-3xl font-bold text-center mb-8">Deeper Analysis</h2>
