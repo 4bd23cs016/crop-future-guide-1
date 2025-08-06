@@ -28,23 +28,23 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert agricultural advisor in India. Your task is to provide a detailed analysis based on the user's input.
 
 User Input:
-- Crop Name: {{#if cropName}}"{{{cropName}}}"{{else}}"Not Provided"{{/if}}
+- Crop Name: {{#if cropName}}"{{{cropName}}}"{{else}}""{{/if}}
 - Location: {{{location}}}
 - Climatic Conditions: {{{climate}}}
 - Soil Conditions: {{{soil}}}
 - Land Size: {{{landSize}}} hectares
 
 **Scenario 1: A "cropName" IS provided.**
-- You MUST return a 'prediction' object for that specific crop.
-- Do NOT return a 'suggestions' array.
+- If the cropName is present and not an empty string, you MUST return a 'prediction' object for that specific crop.
+- Do NOT return a 'suggestions' array in this case.
 - The prediction should include: estimated price (range), estimated yield (tonnes/hectare), seasonal suitability score (0-100), and profit potential (High/Medium/Low).
 
-**Scenario 2: The "cropName" is NOT provided or is empty.**
-- You MUST return a 'suggestions' array containing 3 to 5 of the most profitable seasonal crops/vegetables (e.g., Tomato, Onion, Brinjal, Cabbage) that match the provided location, climate, and soil conditions.
-- Do NOT return a 'prediction' object.
+**Scenario 2: The "cropName" is NOT provided or is an empty string.**
+- If the cropName is empty, you MUST return a 'suggestions' array containing 3 to 5 of the most profitable seasonal crops/vegetables (e.g., Tomato, Onion, Brinjal, Cabbage) that match the provided location, climate, and soil conditions.
+- Do NOT return a 'prediction' object in this case.
 - Each suggestion in the array must include: cropName, estimated price (range), estimated yield (tonnes/hectare), seasonal suitability score (0-100), profit potential (High/Medium/Low), and a short 'reason' for the suggestion.
 
-Analyze the user's request and provide the appropriate response structure.
+Analyze the user's request and provide the appropriate response structure based on whether a cropName is present or not.
 `,
 });
 
