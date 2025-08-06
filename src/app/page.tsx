@@ -32,7 +32,7 @@ export default function Home() {
           <div className="hidden lg:flex lg:gap-x-12">
             <a href="#" className="text-sm font-semibold leading-6 text-gray-900">{t('dashboard')}</a>
             <Link href="/analytics" className="text-sm font-semibold leading-6 text-gray-900">{t('analytics')}</Link>
-            <a href="#" className="text-sm font-semibold leading-6 text-gray-900">{t('community')}</a>
+            <a href="https://whatsapp.com/channel/0029Van3ZFSBFLgWzBoJof27" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold leading-6 text-gray-900">{t('community')}</a>
           </div>
           <div className="flex lg:flex-1 lg:justify-end items-center gap-4">
              <LanguageSwitcher />
