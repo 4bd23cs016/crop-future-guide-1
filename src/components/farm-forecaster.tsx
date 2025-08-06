@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, TrendingUp, Clock, Lightbulb, Wheat, MountainSnow, Thermometer, Droplets } from "lucide-react";
+import { Loader2, TrendingUp, Clock, Lightbulb, Wheat } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const formSchema = z.object({
@@ -188,7 +188,7 @@ export function FarmForecaster() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold font-body text-primary">
-                  ${prediction.predictedPrice.toFixed(2)}{" "}
+                  ₹{prediction.predictedPrice.toFixed(2)}{" "}
                   <span className="text-sm font-normal text-muted-foreground">per unit</span>
                 </div>
                 <p className="text-xs text-muted-foreground font-body">

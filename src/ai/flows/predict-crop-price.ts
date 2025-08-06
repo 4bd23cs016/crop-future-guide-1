@@ -27,7 +27,7 @@ export type PredictCropPriceInput = z.infer<typeof PredictCropPriceInputSchema>;
 const PredictCropPriceOutputSchema = z.object({
   predictedPrice: z
     .number()
-    .describe('The predicted price of the crop at harvest time.'),
+    .describe('The predicted price of the crop at harvest time in Rupees (₹).'),
   timeToHarvest: z
     .number()
     .describe('The estimated time in days until the crop is ready for harvest.'),
@@ -50,7 +50,7 @@ const prompt = ai.definePrompt({
   name: 'predictCropPricePrompt',
   input: {schema: PredictCropPriceInputSchema},
   output: {schema: PredictCropPriceOutputSchema},
-  prompt: `You are an expert in agricultural economics. You will predict the price of a crop at its harvest time, the time to harvest, and the predicted yield, given the crop name, location, and environmental factors.
+  prompt: `You are an expert in agricultural economics. You will predict the price of a crop in Indian Rupees (₹) at its harvest time, the time to harvest, and the predicted yield, given the crop name, location, and environmental factors.
 
 Crop Name: {{{cropName}}}
 Location: {{{location}}}
