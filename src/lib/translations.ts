@@ -207,6 +207,7 @@ const translations = {
     da_find_best_crop: 'Find the Best Crop',
     da_find_best_crop_desc: 'Enter location details to get a recommendation for the most suitable crop to plant.',
     da_suggest_best_crop: 'Suggest Best Crop',
+    da_fertilizer_recommendation: 'Recommended Fertilizer',
   },
   hi: {
     title: 'फसल भविष्य गाइड',
@@ -415,6 +416,7 @@ const translations = {
     da_find_best_crop: 'सर्वश्रेष्ठ फसल खोजें',
     da_find_best_crop_desc: 'सबसे उपयुक्त फसल लगाने के लिए सिफारिश प्राप्त करने के लिए स्थान विवरण दर्ज करें।',
     da_suggest_best_crop: 'सर्वश्रेष्ठ फसल सुझाएं',
+    da_fertilizer_recommendation: 'अनुशंसित उर्वरक',
   },
   ta: {
     title: 'பயிர் எதிர்கால வழிகாட்டி',
@@ -623,6 +625,7 @@ const translations = {
     da_find_best_crop: 'சிறந்த பயிரைக் கண்டறியவும்',
     da_find_best_crop_desc: 'மிகவும் பொருத்தமான பயிரை நடுவதற்கு ஒரு பரிந்துரையைப் பெற இருப்பிட விவரங்களை உள்ளிடவும்.',
     da_suggest_best_crop: 'சிறந்த பயிரைப் பரிந்துரைக்கவும்',
+    da_fertilizer_recommendation: 'பரிந்துரைக்கப்பட்ட உரம்',
   },
   kn: {
     title: 'ಬೆಳೆ ಭವಿಷ್ಯ ಮಾರ್ಗದರ್ಶಿ',
@@ -831,6 +834,7 @@ const translations = {
     da_find_best_crop: 'ಅತ್ಯುತ್ತಮ ಬೆಳೆಯನ್ನು ಹುಡುಕಿ',
     da_find_best_crop_desc: 'ಅತ್ಯಂತ ಸೂಕ್ತವಾದ ಬೆಳೆಯನ್ನು ನೆಡಲು ಶಿಫಾರಸು ಪಡೆಯಲು ಸ್ಥಳದ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.',
     da_suggest_best_crop: 'ಅತ್ಯುತ್ತಮ ಬೆಳೆಯನ್ನು ಸೂಚಿಸಿ',
+    da_fertilizer_recommendation: 'ಶಿಫಾರಸು ಮಾಡಲಾದ ರಸಗೊಬ್ಬರ',
   },
 };
 

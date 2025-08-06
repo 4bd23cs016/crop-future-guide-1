@@ -10,13 +10,14 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Leaf, MapPin, Sun, Droplets, Scaling, BarChart3, TrendingUp, Check, Shield, Star, Award, Search } from "lucide-react";
+import { Loader2, Leaf, MapPin, Sun, Droplets, Scaling, BarChart3, TrendingUp, Check, Shield, Star, Award, Search, ShoppingBag } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/card";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "@/hooks/use-language";
 import { z } from "zod";
 import { Badge } from "./ui/badge";
 import { Progress } from "./ui/progress";
+import { Separator } from "./ui/separator";
 
 const formSchema = z.object({
   cropName: z.string().optional(),
@@ -230,7 +231,7 @@ export function DetailedAnalysis({ showCropNameInput = true, showLandSizeInput =
                         <h3 className="text-2xl font-bold text-center mb-6">{t('da_suggestions_title')}</h3>
                         <div className="space-y-4">
                         {analysis.suggestions.map((s, i) => (
-                            <Card key={i} className="p-4">
+                            <Card key={i} className="p-4 overflow-hidden">
                                 <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
                                     <div className="md:col-span-2">
                                         <h4 className="font-bold text-lg text-primary flex items-center gap-2"><Award/> {s.cropName}</h4>
@@ -251,6 +252,24 @@ export function DetailedAnalysis({ showCropNameInput = true, showLandSizeInput =
                                         <p className="text-sm font-medium">{t('da_profit_potential')}</p>
                                         <ProfitPotentialBadge potential={s.profitPotential} />
                                     </div>
+                                </div>
+                                <Separator className="my-4"/>
+                                 <div className="bg-blue-50 border-blue-200 border rounded-md p-4">
+                                    <h5 className="text-sm font-semibold flex items-center gap-2 text-blue-800">
+                                      <ShoppingBag className="h-5 w-5"/>
+                                      {t('da_fertilizer_recommendation')}
+                                    </h5>
+                                    <p className="font-bold text-base text-blue-900 mt-1">{s.fertilizerRecommendation.name}</p>
+                                    <p className="text-sm text-blue-700 mt-2">{s.fertilizerRecommendation.description}</p>
+                                     <Button asChild className="w-full mt-4" variant="gradient">
+                                        <a 
+                                          href={`https://www.google.com/search?q=buy+${encodeURIComponent(s.fertilizerRecommendation.name)}`} 
+                                          target="_blank" 
+                                          rel="noopener noreferrer"
+                                        >
+                                          {t('cq_buy_now')}
+                                        </a>
+                                      </Button>
                                 </div>
                             </Card>
                         ))}

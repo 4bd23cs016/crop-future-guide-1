@@ -14,6 +14,11 @@ export const GetDetailedAnalysisInputSchema = z.object({
 });
 export type GetDetailedAnalysisInput = z.infer<typeof GetDetailedAnalysisInputSchema>;
 
+const FertilizerRecommendationSchema = z.object({
+    name: z.string().describe("The name of the recommended fertilizer product."),
+    description: z.string().describe("A brief description of how this fertilizer helps the specific crop."),
+});
+
 // Output Schemas
 const CropPredictionSchema = z.object({
   cropName: z.string().describe('The name of the crop.'),
@@ -32,6 +37,7 @@ const CropSuggestionSchema = z.object({
   seasonalSuitability: z.number().min(0).max(100).describe('A score (0-100) indicating how suitable the current season is for this crop.'),
   profitPotential: z.string().describe("A textual description of the profit potential ('High', 'Medium', 'Low')."),
   reason: z.string().describe('A short reason why this crop is suggested.'),
+  fertilizerRecommendation: FertilizerRecommendationSchema.describe('A recommendation for a fertilizer suitable for this crop.'),
 });
 export type CropSuggestion = z.infer<typeof CropSuggestionSchema>;
 

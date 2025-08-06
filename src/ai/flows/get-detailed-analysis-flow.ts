@@ -41,8 +41,9 @@ User Input:
 
 **Scenario 2: The "cropName" is NOT provided or is an empty string.**
 - If the cropName is empty, you MUST return a 'suggestions' array containing 3 to 5 of the most profitable seasonal crops/vegetables (e.g., Tomato, Onion, Brinjal, Cabbage) that match the provided location, climate, and soil conditions.
+- For EACH suggestion, you must also provide a 'fertilizerRecommendation' object containing the 'name' of a suitable fertilizer and a 'description' of why it is recommended for that crop.
 - Do NOT return a 'prediction' object in this case.
-- Each suggestion in the array must include: cropName, estimated price (range), estimated yield (tonnes/hectare), seasonal suitability score (0-100), profit potential (High/Medium/Low), and a short 'reason' for the suggestion.
+- Each suggestion in the array must include: cropName, estimated price (range), estimated yield (tonnes/hectare), seasonal suitability score (0-100), profit potential (High/Medium/Low), a short 'reason' for the suggestion, and the 'fertilizerRecommendation'.
 
 Analyze the user's request and provide the appropriate response structure based on whether a cropName is present or not.
 `,
