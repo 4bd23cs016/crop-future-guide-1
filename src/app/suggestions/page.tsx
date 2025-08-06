@@ -1,7 +1,7 @@
 
 'use client';
 
-import { SmartCropRecommendations } from "@/components/smart-crop-recommendations";
+import { DetailedAnalysis } from "@/components/detailed-analysis";
 import { Leaf } from "lucide-react";
 import { useLanguage } from '@/hooks/use-language';
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -38,8 +38,10 @@ export default function SuggestionsPage() {
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-6 lg:px-8 py-8">
-        <SmartCropRecommendations />
+      <main className="flex-1 container mx-auto px-6 lg:px-8 py-8 flex items-center justify-center">
+        <div className="w-full max-w-4xl">
+            <DetailedAnalysis showCropNameInput={false} showLandSizeInput={false} />
+        </div>
       </main>
 
       <footer className="bg-background border-t mt-16">

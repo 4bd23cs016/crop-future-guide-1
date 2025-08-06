@@ -80,8 +80,6 @@ export default function Home() {
         
         <div id="features" className="container mx-auto px-6 lg:px-8 mt-12 space-y-12">
             <DetailedAnalysis />
-            <RegionalMarketAnalysisView />
-            <SmartCropRecommendations />
         </div>
       </main>
 

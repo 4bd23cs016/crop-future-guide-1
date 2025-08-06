@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Leaf, MapPin, Sun, Droplets, Scaling, BarChart3, TrendingUp, Check, Shield, Star, Award } from "lucide-react";
+import { Loader2, Leaf, MapPin, Sun, Droplets, Scaling, BarChart3, TrendingUp, Check, Shield, Star, Award, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/card";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "@/hooks/use-language";
@@ -28,7 +28,12 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-export function DetailedAnalysis() {
+interface DetailedAnalysisProps {
+    showCropNameInput?: boolean;
+    showLandSizeInput?: boolean;
+}
+
+export function DetailedAnalysis({ showCropNameInput = true, showLandSizeInput = true }: DetailedAnalysisProps) {
   const [analysis, setAnalysis] = useState<GetDetailedAnalysisOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -49,7 +54,12 @@ export function DetailedAnalysis() {
     setIsLoading(true);
     setAnalysis(null);
     try {
-      const result = await getDetailedAnalysis(values);
+      // If crop name input is hidden, ensure it's empty for the API call
+      const apiValues = {
+        ...values,
+        cropName: showCropNameInput ? values.cropName : "",
+      };
+      const result = await getDetailedAnalysis(apiValues);
       setAnalysis(result);
     } catch (error) {
       console.error("Analysis failed:", error);
@@ -72,15 +82,31 @@ export function DetailedAnalysis() {
       return <Badge className={colorClasses}>{potential}</Badge>
   }
 
+  const getTitle = () => {
+    if (!showCropNameInput) return t('da_find_best_crop');
+    return t('da_title');
+  }
+
+  const getDescription = () => {
+    if (!showCropNameInput) return t('da_find_best_crop_desc');
+    return t('da_description');
+  }
+
+  const getButtonText = () => {
+    if (isLoading) return t('da_analyzing');
+    if (!showCropNameInput) return t('da_suggest_best_crop');
+    return t('da_get_analysis');
+  }
+
   return (
     <Card className="w-full shadow-lg border-2 border-primary/10">
       <CardHeader>
         <div className="flex items-center gap-4">
-            <BarChart3 className="h-8 w-8 text-primary" />
+            {showCropNameInput ? <BarChart3 className="h-8 w-8 text-primary" /> : <Search className="h-8 w-8 text-primary" />}
             <div>
-              <CardTitle className="text-xl font-semibold">{t('da_title')}</CardTitle>
+              <CardTitle className="text-xl font-semibold">{getTitle()}</CardTitle>
               <CardDescription className="text-sm text-muted-foreground">
-                {t('da_description')}
+                {getDescription()}
               </CardDescription>
             </div>
           </div>
@@ -89,7 +115,7 @@ export function DetailedAnalysis() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                 <FormField
+                 {showCropNameInput && <FormField
                   control={form.control}
                   name="cropName"
                   render={({ field }) => (
@@ -101,7 +127,7 @@ export function DetailedAnalysis() {
                       <FormMessage />
                     </FormItem>
                   )}
-                />
+                />}
                  <FormField
                   control={form.control}
                   name="location"
@@ -132,7 +158,7 @@ export function DetailedAnalysis() {
                   control={form.control}
                   name="soil"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem className={!showCropNameInput ? 'md:col-span-2' : ''}>
                       <FormLabel className="flex items-center gap-2"><Droplets className="h-4 w-4"/> {t('da_soil')}</FormLabel>
                       <FormControl>
                         <Input placeholder={t('da_soil_placeholder')} {...field} />
@@ -141,7 +167,7 @@ export function DetailedAnalysis() {
                     </FormItem>
                   )}
                 />
-                 <FormField
+                 {showLandSizeInput && <FormField
                   control={form.control}
                   name="landSize"
                   render={({ field }) => (
@@ -153,17 +179,11 @@ export function DetailedAnalysis() {
                       <FormMessage />
                     </FormItem>
                   )}
-                />
+                />}
               </div>
               <Button type="submit" variant="gradient" size="lg" className="w-full" disabled={isLoading}>
-                {isLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    {t('da_analyzing')}
-                  </>
-                ) : (
-                  t('da_get_analysis')
-                )}
+                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {getButtonText()}
               </Button>
             </form>
           </Form>
