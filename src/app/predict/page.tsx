@@ -94,7 +94,7 @@ export default function PredictPage() {
     setTimeout(() => {
       // Validate inputs
       if (!cropName || !plantingDate) {
-        setError('Please select a crop and a planting date.');
+        setError('Please enter a crop and a planting date.');
         setIsLoading(false);
         return;
       }
@@ -170,16 +170,12 @@ export default function PredictPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                <div className="space-y-2">
                 <label className="text-sm font-medium">Crop Name</label>
-                 <Select onValueChange={setCropName} value={cropName}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select a crop" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {Object.keys(cropPrices).map(crop => (
-                        <SelectItem key={crop} value={crop} className="capitalize">{crop}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                 <Input
+                    type="text"
+                    value={cropName}
+                    onChange={(e) => setCropName(e.target.value)}
+                    placeholder="e.g., Tomato"
+                 />
               </div>
                <div className="space-y-2">
                   <label className="text-sm font-medium">Planting Date</label>
