@@ -162,7 +162,7 @@ export function DetailedAnalysis() {
                     {t('da_analyzing')}
                   </>
                 ) : (
-                  t('da_predict_button')
+                  t('da_get_analysis')
                 )}
               </Button>
             </form>
