@@ -31,8 +31,9 @@ const prompt = ai.definePrompt({
 - Provide a quality score from 0 (very poor) to 100 (excellent).
 - List any specific issues you detect.
 - Give a concise, actionable recommendation for the farmer to improve the crop's health.
+- Based on the primary detected issue, recommend a specific type of fertilizer or treatment. Provide its name, a brief description of how it helps, and a generic public purchase link (e.g., from a major e-commerce site like Amazon or a government portal).
 
-If the image does not appear to contain a recognizable crop, set the qualityScore to 0 and provide a note explaining that.
+If the image does not appear to contain a recognizable crop, set the qualityScore to 0, provide a note explaining that in the 'recommendations' field, and leave the other fields empty or with default values.
 
 Photo: {{media url=photoDataUri}}`,
 });

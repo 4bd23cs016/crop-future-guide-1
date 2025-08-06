@@ -4,7 +4,7 @@
 import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Leaf, Upload, Loader2, CheckCircle, AlertTriangle, Lightbulb, BadgeCheck, X, List, AlertCircle } from 'lucide-react';
+import { Leaf, Upload, Loader2, CheckCircle, AlertTriangle, Lightbulb, BadgeCheck, X, List, AlertCircle, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { useLanguage } from '@/hooks/use-language';
@@ -201,6 +201,26 @@ export default function QualityPage() {
                             <p>{result.recommendations}</p>
                           </CardContent>
                       </Card>
+
+                      {result.fertilizerRecommendation && (
+                        <Card className="bg-blue-50 border-blue-200">
+                          <CardHeader>
+                            <CardTitle className="text-base flex items-center gap-2">
+                              <ShoppingBag className="h-5 w-5 text-blue-600"/>
+                              {t('cq_fertilizer_title')}
+                            </CardTitle>
+                            <CardDescription>{result.fertilizerRecommendation.name}</CardDescription>
+                          </CardHeader>
+                          <CardContent className="space-y-4">
+                            <p className="text-sm">{result.fertilizerRecommendation.description}</p>
+                             <Button asChild className="w-full" variant="gradient">
+                                <a href={result.fertilizerRecommendation.purchaseLink} target="_blank" rel="noopener noreferrer">
+                                  {t('cq_buy_now')}
+                                </a>
+                              </Button>
+                          </CardContent>
+                        </Card>
+                      )}
                     </div>
                   ) : (
                      <Card className="p-4 flex flex-col items-center text-center bg-red-50 border-red-200">
