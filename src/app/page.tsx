@@ -11,6 +11,7 @@ import { Leaf } from "lucide-react";
 import { useLanguage } from '@/hooks/use-language';
 import { LanguageSwitcher } from "@/components/language-switcher";
 import Link from "next/link";
+import { FarmForecaster } from "@/components/farm-forecaster";
 
 export default function Home() {
   const { t } = useLanguage();
@@ -56,20 +57,7 @@ export default function Home() {
             </div>
             <div className="py-24 sm:py-32 lg:py-40">
                 <div className="container mx-auto px-6 lg:px-8">
-                    <div className="max-w-2xl mx-auto text-center">
-                        <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl"
-                            dangerouslySetInnerHTML={{ __html: t('hero_title') }}
-                        />
-                        <p className="mt-6 text-lg leading-8 text-gray-600">
-                            {t('hero_subtitle')}
-                        </p>
-                        <div className="mt-10 flex items-center justify-center gap-x-6">
-                            <Button size="lg" variant="gradient">{t('hero_button_primary')}</Button>
-                            <Link href="/analytics">
-                                <Button size="lg" variant="outline">{t('hero_button_secondary')}</Button>
-                            </Link>
-                        </div>
-                    </div>
+                    <FarmForecaster />
                 </div>
             </div>
         </div>
