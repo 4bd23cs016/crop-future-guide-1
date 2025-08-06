@@ -1,10 +1,8 @@
 
 "use client";
 import { useState, useEffect } from "react";
-import {
-  regionalMarketAnalysis,
-  type RegionalMarketAnalysisOutput,
-} from "@/ai/flows/regional-market-analysis";
+import { getDashboardData } from "@/ai/flows/get-dashboard-data";
+import type { RegionalMarketAnalysisOutput } from "@/ai/schemas/dashboard-data-schemas";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, TrendingUp, TrendingDown, Minus, Users, BarChart } from "lucide-react";
 import { Badge } from "./ui/badge";
@@ -46,11 +44,20 @@ export function RegionalMarketAnalysisView() {
   useEffect(() => {
     const fetchAnalysis = async () => {
       setIsLoading(true);
+       const cacheKey = `regional_analysis`;
       try {
-        const result = await regionalMarketAnalysis({
-          location: "Maharashtra", // Default or dynamic location
-        });
-        setAnalysis(result);
+        const cachedData = sessionStorage.getItem(cacheKey);
+        if (cachedData) {
+          setAnalysis(JSON.parse(cachedData));
+        } else {
+            const result = await getDashboardData({
+            cropName: "Wheat",
+            location: "Maharashtra", // Default or dynamic location
+            landSize: 1,
+            });
+            setAnalysis(result.regionalAnalysis);
+            sessionStorage.setItem(cacheKey, JSON.stringify(result.regionalAnalysis));
+        }
       } catch (error) {
         console.error("Analysis failed:", error);
         toast({

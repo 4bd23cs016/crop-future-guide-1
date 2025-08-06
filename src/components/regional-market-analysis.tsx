@@ -5,7 +5,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { suggestOptimalCrop, type SuggestOptimalCropOutput } from "@/ai/flows/suggest-optimal-crop";
+import { getDashboardData } from "@/ai/flows/get-dashboard-data";
+import type { SuggestOptimalCropOutput } from "@/ai/schemas/dashboard-data-schemas";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -42,8 +43,8 @@ export function RegionalMarketAnalysis() {
     setIsLoading(true);
     setSuggestion(null);
     try {
-      const result = await suggestOptimalCrop(values);
-      setSuggestion(result);
+      const result = await getDashboardData({...values, landSize: 1});
+      setSuggestion(result.optimalCrop);
     } catch (error) {
       console.error("Suggestion failed:", error);
       toast({

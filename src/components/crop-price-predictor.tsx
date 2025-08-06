@@ -5,7 +5,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { predictCropPrice, type PredictCropPriceOutput } from "@/ai/flows/predict-crop-price";
+import { getDashboardData } from "@/ai/flows/get-dashboard-data";
+import type { PredictCropPriceOutput } from "@/ai/schemas/dashboard-data-schemas";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -44,8 +45,8 @@ export function CropPricePredictor() {
     setIsLoading(true);
     setPrediction(null);
     try {
-      const result = await predictCropPrice(values);
-      setPrediction(result);
+      const result = await getDashboardData(values);
+      setPrediction(result.pricePrediction);
     } catch (error) {
       console.error("Prediction failed:", error);
       toast({

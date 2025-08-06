@@ -1,10 +1,8 @@
 
 "use client";
 import { useState, useEffect } from "react";
-import {
-  smartCropRecommendations,
-  type SmartCropRecommendationsOutput,
-} from "@/ai/flows/smart-crop-recommendations";
+import { smartCropRecommendations } from "@/ai/flows/smart-crop-recommendations";
+import type { SmartCropRecommendationsOutput } from "@/ai/schemas/smart-crop-recommendations-schemas";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Leaf, Star, Clock, CheckCircle } from "lucide-react";
 import { Badge } from "./ui/badge";
@@ -37,12 +35,19 @@ export function SmartCropRecommendations() {
   useEffect(() => {
     const fetchRecommendations = async () => {
       setIsLoading(true);
+      const cacheKey = `recommendations_${language}`;
       try {
-        const result = await smartCropRecommendations({
-          location: "Maharashtra", // Default or dynamic location
-          language: language,
-        });
-        setRecommendations(result);
+        const cachedData = sessionStorage.getItem(cacheKey);
+        if (cachedData) {
+          setRecommendations(JSON.parse(cachedData));
+        } else {
+            const result = await smartCropRecommendations({
+            location: "Maharashtra", // Default or dynamic location
+            language: language,
+            });
+            setRecommendations(result);
+            sessionStorage.setItem(cacheKey, JSON.stringify(result));
+        }
       } catch (error) {
         console.error("Recommendations failed:", error);
         toast({
